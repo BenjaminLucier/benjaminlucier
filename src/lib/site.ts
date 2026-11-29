@@ -12,6 +12,14 @@ export const site = {
 	newsletter: "https://benjaminlucier.substack.com",
 	/** This site's source, linked from the footer. */
 	source: "https://github.com/BenjaminLucier/benjaminlucier",
+	/** Already public on the CV; the chatbot sends people here when it can't answer. */
+	email: "benjaminlucier@gmail.com",
+	/**
+	 * Public Turnstile site key for the chat dialog: the benjaminlucier.com widget,
+	 * whose secret is the Worker's TURNSTILE_SECRET. Dev builds use Cloudflare's
+	 * test key instead (see src/components/chat/turnstile.ts).
+	 */
+	turnstileSiteKey: "0x4AAAAAAGYz-8GVaHXDKFzk",
 };
 
 export const nav = [

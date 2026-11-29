@@ -1,6 +1,10 @@
 /** The LinkedIn headline, shown under your name; scripts/linkedin.ts copies it into cv/linkedin.md. */
 export const headline = "Fullstack ML Engineer · Rust, Python, TypeScript";
 
+/** The roles Ben is open to, beside "Open to work" on the home page; the chatbot knows it too. */
+export const openTo =
+	"Staff / Senior Fullstack SWE · Agentic / ML Applications · Fulltime, Remote, Americas";
+
 /** Part of a paragraph: plain text, or text that the home page links. */
 export type Span = string | { text: string; href: string };
 

@@ -4,6 +4,7 @@ import Menu from "@lucide/solid/icons/menu";
 import X from "@lucide/solid/icons/x";
 import { Dynamic } from "@solidjs/web";
 import { createSignal, For, onSettled } from "solid-js";
+import ChatButton from "~/components/chat/ChatButton";
 import SocialLinks from "~/components/SocialLinks";
 import ThemeToggle from "~/components/ThemeToggle";
 import { nav, site } from "~/lib/site";
@@ -114,8 +115,12 @@ export default function Header() {
 			</div>
 
 			<div class="absolute top-2 right-0 flex items-center md:top-1/2 md:-translate-y-1/2">
-				{/* Below lg there is no room beside the links; the footer carries them. */}
-				<SocialLinks class="hidden items-center lg:flex" />
+				{/* Below lg there is no room beside the links. The footer has the full set. */}
+				<SocialLinks
+					class="hidden items-center lg:flex"
+					only={["LinkedIn", "GitHub"]}
+				/>
+				<ChatButton placement="bar" />
 				<ThemeToggle />
 			</div>
 		</nav>

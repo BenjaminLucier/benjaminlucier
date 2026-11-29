@@ -8,8 +8,13 @@ default:
 install:
     pnpm install
 
-# Start the dev server
+# Start the dev server, plus the Worker behind /api (the chatbot) on :8787.
+# Workers AI always runs remotely, even in dev, so the Worker needs Cloudflare
+# credentials (through `ctx`) and real chat replies spend real neurons.
 dev:
+    #!/usr/bin/env zsh
+    ctx ops pnpm dev:worker & worker=$!
+    trap 'kill $worker 2>/dev/null' EXIT
     pnpm dev
 
 # Update all dependencies to latest allowed versions

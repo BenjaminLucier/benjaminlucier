@@ -235,3 +235,36 @@
 		}
 	}
 }
+
+/*
+ * The chat dialog fades and rises in, and back out. Kobalte holds it in the DOM
+ * until the exit animation ends (data-closed), so both directions play.
+ */
+@layer components {
+	.chat-dialog[data-expanded] {
+		animation: chat-in 180ms ease-out;
+	}
+	.chat-dialog[data-closed] {
+		animation: chat-out 140ms ease-in forwards;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.chat-dialog[data-expanded],
+		.chat-dialog[data-closed] {
+			animation-duration: 1ms;
+		}
+	}
+}
+
+@keyframes chat-in {
+	from {
+		opacity: 0;
+		transform: translateY(0.75rem);
+	}
+}
+
+@keyframes chat-out {
+	to {
+		opacity: 0;
+		transform: translateY(0.75rem);
+	}
+}

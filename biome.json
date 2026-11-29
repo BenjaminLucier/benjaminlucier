@@ -12,7 +12,9 @@
 			"!**/dist",
 			"!**/.wrangler",
 			"!**/pnpm-lock.yaml",
-			"!.claude/skills"
+			"!.claude/skills",
+			"!worker/worker-configuration.d.ts",
+			"!worker/system-prompt.ts"
 		]
 	},
 	"formatter": {

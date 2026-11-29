@@ -4,7 +4,7 @@ import FeaturedPhotos from "~/components/FeaturedPhotos";
 import NewsletterSignup from "~/components/NewsletterSignup";
 import PageTitle from "~/components/PageTitle";
 import WorkCard from "~/components/WorkCard";
-import { about } from "~/lib/about";
+import { about, openTo } from "~/lib/about";
 import { work } from "~/lib/work";
 
 export default function Home() {
@@ -35,9 +35,7 @@ export default function Home() {
 						</span>
 						<span>
 							<span class="font-semibold text-ink">Open to work</span>
-							{
-								" · Staff / Senior Fullstack SWE · Agentic / ML Applications · Fulltime, Remote, Americas"
-							}
+							{` · ${openTo}`}
 						</span>
 					</p>
 					{/* The photo floats, so the bio wraps around and then under it. Its top

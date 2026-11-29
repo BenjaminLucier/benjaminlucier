@@ -9,8 +9,8 @@ export default function Footer() {
 
 	return (
 		<footer class="border-t border-rule py-6 text-center">
-			{/* Below lg only: on wide screens the social icons sit in the header bar. */}
-			<SocialLinks class="mb-3 flex justify-center gap-1 lg:hidden" />
+			{/* Every width: the header bar only carries LinkedIn and GitHub. */}
+			<SocialLinks class="mb-3 flex justify-center gap-1" />
 			<p class="meta">
 				{/* Spaces live in string literals: JSX drops whitespace across
 				    newlines, which would glue words together when the line wraps. */}

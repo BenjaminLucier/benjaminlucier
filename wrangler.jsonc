@@ -2,9 +2,31 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "benjaminlucier-com",
 	"compatibility_date": "2026-10-01",
-	// Static assets only: every page is prerendered into dist/client, so there is no
-	// Worker script. Cloudflare serves the files directly and 404.html for misses.
-	"assets": { "directory": "./dist/client", "not_found_handling": "404-page" },
+	// Every page is prerendered into dist/client and served straight from the assets,
+	// with 404.html for misses. The Worker only runs for /api/* (the chatbot).
+	"main": "worker/index.ts",
+	"assets": {
+		"directory": "./dist/client",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		"run_worker_first": ["/api/*"]
+	},
+	// Workers AI on the Free plan: 10,000 neurons a day, then calls fail until
+	// 00:00 UTC. That failure is the spending cap, so never move to Workers Paid
+	// without adding a daily counter of our own.
+	"ai": { "binding": "AI" },
+	// Burst control per visitor IP. Counted per Cloudflare location, not globally.
+	"ratelimits": [
+		{
+			"name": "CHAT_LIMIT",
+			"namespace_id": "1001",
+			"simple": { "limit": 5, "period": 60 }
+		}
+	],
+	// Set with `wrangler secret put`. Locally they come from the gitignored .dev.vars:
+	// TURNSTILE_SECRET=1x0000000000000000000000000000000AA (Cloudflare's always-pass
+	// test secret) and CHAT_HMAC_KEY=<any random hex, e.g. `openssl rand -hex 32`>.
+	"secrets": { "required": ["TURNSTILE_SECRET", "CHAT_HMAC_KEY"] },
 	// www exists only so its DNS record and certificate get provisioned; a zone
 	// Redirect Rule (www → root, 301) runs before any request reaches the assets.
 	"routes": [

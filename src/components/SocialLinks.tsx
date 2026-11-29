@@ -1,11 +1,21 @@
 import { For } from "solid-js";
 import { social } from "~/lib/site";
 
-/** Social icon links, shared by the header bar (wide screens) and the footer (narrower ones). */
-export default function SocialLinks(props: { class?: string | undefined }) {
+type Label = (typeof social)[number]["label"];
+
+/**
+ * Social icon links: all of them in the footer and the phone menu, and the
+ * header bar's pick (`only`) on wide screens.
+ */
+export default function SocialLinks(props: {
+	class?: string | undefined;
+	only?: readonly Label[];
+}) {
+	const links = () =>
+		props.only ? social.filter((s) => props.only?.includes(s.label)) : social;
 	return (
 		<ul class={props.class}>
-			<For each={social}>
+			<For each={links()}>
 				{(s) => (
 					<li>
 						<a

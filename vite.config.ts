@@ -33,6 +33,18 @@ export default defineConfig(({ command }) => {
 		command === "build" && src.endsWith("/thumbnail.tsx");
 
 	return {
+		// The chat API lives in the Worker; run it with `pnpm dev:worker` (or `just dev`).
+		// The proxy stands in for same-origin, so drop the browser's Origin (:5173),
+		// which the Worker would otherwise refuse as foreign.
+		server: {
+			proxy: {
+				"/api": {
+					target: "http://localhost:8787",
+					configure: (proxy) =>
+						proxy.on("proxyReq", (req) => req.removeHeader("origin")),
+				},
+			},
+		},
 		resolve: {
 			dedupe: ["solid-js", "@solidjs/web", "@solidjs/router", "@solidjs/meta"],
 			alias: { "~": new URL("./src", import.meta.url).pathname },

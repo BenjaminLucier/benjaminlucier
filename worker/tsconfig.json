@@ -1,0 +1,22 @@
+{
+	// The Worker runs in workerd, not a browser: its own lib and types, kept apart
+	// from the site's DOM ones. worker-configuration.d.ts comes from `wrangler types`.
+	"compilerOptions": {
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"target": "esnext",
+		"lib": ["esnext"],
+		"types": [],
+		"noEmit": true,
+		"allowImportingTsExtensions": true,
+
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true,
+		"verbatimModuleSyntax": true,
+		"isolatedModules": true,
+		"moduleDetection": "force",
+		"skipLibCheck": true
+	},
+	"include": ["./**/*.ts", "../src/lib/chat/protocol.ts"]
+}
