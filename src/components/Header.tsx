@@ -1,5 +1,4 @@
 import { Dialog } from "@kobalte/core/dialog";
-import { Link } from "@kobalte/core/link";
 import Menu from "@lucide/solid/icons/menu";
 import X from "@lucide/solid/icons/x";
 import { Dynamic } from "@solidjs/web";
@@ -59,13 +58,13 @@ export default function Header() {
 						<For each={nav}>
 							{(item) => (
 								<li>
-									<Link
+									<a
 										href={item.href}
 										class="nav-link text-base"
 										onClick={close}
 									>
 										{item.label}
-									</Link>
+									</a>
 								</li>
 							)}
 						</For>
@@ -83,9 +82,9 @@ export default function Header() {
 				<For each={nav}>
 					{(item) => (
 						<li>
-							<Link href={item.href} class="nav-link lg:text-sm">
+							<a href={item.href} class="nav-link lg:text-sm">
 								{item.label}
-							</Link>
+							</a>
 						</li>
 					)}
 				</For>
@@ -94,22 +93,22 @@ export default function Header() {
 			{/* Mobile: centred and pinned to the bar, so it stays put when the menu
 			    expands the nav. Desktop: at the left edge. */}
 			<div class="absolute top-[30px] left-1/2 -translate-x-1/2 -translate-y-1/2 text-center leading-tight whitespace-nowrap md:top-1/2 md:left-0 md:translate-x-0 md:text-left">
-				<Link
+				<a
 					href="/"
 					class="font-serif text-xl font-bold text-ink no-underline lg:text-2xl"
 				>
 					{site.name}
-				</Link>
+				</a>
 				<p class="font-sans text-xs text-muted lg:text-sm">
 					Using{" "}
-					<Link
+					<a
 						href="https://en.wikipedia.org/wiki/Logos"
 						target="_blank"
 						rel="noopener noreferrer"
 						class="italic text-muted no-underline hover:text-link"
 					>
 						Logos
-					</Link>{" "}
+					</a>{" "}
 					to turn Chaos into Order
 				</p>
 			</div>

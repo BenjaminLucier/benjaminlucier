@@ -1,4 +1,3 @@
-import { Link } from "@kobalte/core/link";
 import { For } from "solid-js";
 import FeaturedPhotos from "~/components/FeaturedPhotos";
 import NewsletterSignup from "~/components/NewsletterSignup";
@@ -52,13 +51,9 @@ export default function Home() {
 													typeof span === "string" ? (
 														span
 													) : (
-														<Link
-															href={span.href}
-															target="_blank"
-															rel="noopener"
-														>
+														<a href={span.href} target="_blank" rel="noopener">
 															{span.text}
-														</Link>
+														</a>
 													)
 												}
 											</For>

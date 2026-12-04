@@ -1,6 +1,5 @@
 import { Button } from "@kobalte/core/button";
 import { Dialog } from "@kobalte/core/dialog";
-import { Link } from "@kobalte/core/link";
 import { TextField } from "@kobalte/core/text-field";
 import ArrowUp from "@lucide/solid/icons/arrow-up";
 import RotateCcw from "@lucide/solid/icons/rotate-ccw";
@@ -67,14 +66,14 @@ function Bubble(props: { entry: Entry }) {
 						typeof part === "string" ? (
 							part
 						) : (
-							<Link
+							<a
 								href={part.url}
 								target="_blank"
 								rel="noopener noreferrer"
 								class={mine() ? "text-paper underline" : "underline"}
 							>
 								{part.url.replace(/^https?:\/\//, "")}
-							</Link>
+							</a>
 						)
 					}
 				</For>

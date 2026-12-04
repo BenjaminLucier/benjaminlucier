@@ -1,4 +1,3 @@
-import { Link } from "@kobalte/core/link";
 import { Meta } from "@solidjs/meta";
 import PageTitle from "~/components/PageTitle";
 
@@ -17,9 +16,9 @@ export default function NotFound() {
 				The page you're looking for doesn't exist or has moved.
 			</p>
 			<p class="mt-6">
-				<Link href="/" class="meta-link">
+				<a href="/" class="meta-link">
 					← Back home
-				</Link>
+				</a>
 			</p>
 		</section>
 	);
