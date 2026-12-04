@@ -1,5 +1,4 @@
-import { type ButtonRootProps, Button as KButton } from "@kobalte/core/button";
-import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 
 const base =
@@ -10,14 +9,15 @@ const variants = {
 	primary: "border-ink bg-ink text-paper hover:enabled:opacity-85",
 };
 
+/** A native `<button>`, `type="button"` unless told otherwise, so it never submits by accident. */
 export default function Button(
-	props: PolymorphicProps<"button", ButtonRootProps<"button">> & {
+	props: JSX.ButtonHTMLAttributes<HTMLButtonElement> & {
 		variant?: keyof typeof variants;
 	},
 ) {
 	const rest = omit(props, "class", "type", "variant");
 	return (
-		<KButton
+		<button
 			type={props.type ?? "button"}
 			class={`${base} ${variants[props.variant ?? "default"]} ${props.class ?? ""}`}
 			{...rest}

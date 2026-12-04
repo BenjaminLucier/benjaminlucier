@@ -1,4 +1,3 @@
-import { Button } from "@kobalte/core/button";
 import { Dialog } from "@kobalte/core/dialog";
 import { TextField } from "@kobalte/core/text-field";
 import ArrowUp from "@lucide/solid/icons/arrow-up";
@@ -155,7 +154,8 @@ export default function ChatPanel() {
 							An AI assistant. It can be wrong.
 						</Dialog.Description>
 					</div>
-					<Button
+					<button
+						type="button"
 						aria-label="Start a new chat"
 						title="New chat"
 						disabled={entries().length === 0}
@@ -166,7 +166,7 @@ export default function ChatPanel() {
 						class="inline-flex size-11 cursor-pointer items-center justify-center text-muted hover:enabled:text-ink disabled:cursor-default disabled:opacity-0"
 					>
 						<RotateCcw size={18} aria-hidden="true" />
-					</Button>
+					</button>
 				</div>
 			</header>
 
@@ -191,12 +191,13 @@ export default function ChatPanel() {
 								<For each={STARTERS}>
 									{(starter) => (
 										<li>
-											<Button
+											<button
+												type="button"
 												onClick={() => submit(starter)}
 												class="cursor-pointer rounded-full border border-rule bg-wash px-3.5 py-2 text-sm text-ink transition-colors hover:border-rule-strong"
 											>
 												{starter}
-											</Button>
+											</button>
 										</li>
 									)}
 								</For>
@@ -219,12 +220,13 @@ export default function ChatPanel() {
 							>
 								<p class="max-w-sm">{n().text}</p>
 								<Show when={n().retry}>
-									<Button
+									<button
+										type="button"
 										onClick={retry}
 										class="cursor-pointer rounded-full border border-rule-strong px-3.5 py-1.5 text-sm font-medium text-ink hover:bg-wash"
 									>
 										Try again
-									</Button>
+									</button>
 								</Show>
 							</div>
 						)}
@@ -273,14 +275,14 @@ export default function ChatPanel() {
 							class="block max-h-40 min-h-11 w-full resize-none field-sizing-content rounded-[1.375rem] border border-rule bg-wash px-4 py-2.5 text-base leading-normal text-ink placeholder:text-faint focus:border-rule-strong focus:outline-none"
 						/>
 					</TextField>
-					<Button
+					<button
 						type="submit"
 						aria-label="Send"
 						disabled={!draft().trim() || busy()}
 						class="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-ink text-paper transition-opacity hover:enabled:opacity-85 disabled:cursor-not-allowed disabled:opacity-30"
 					>
 						<ArrowUp size={20} aria-hidden="true" />
-					</Button>
+					</button>
 				</form>
 			</footer>
 		</>
