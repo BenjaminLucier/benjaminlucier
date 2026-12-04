@@ -19,6 +19,14 @@ import {
 } from "./chat-state";
 import { loadTurnstile } from "./turnstile";
 
+/**
+ * Where the browser sizes a field to its content (`field-sizing`), the message box
+ * grows by itself between its min and max heights; elsewhere Kobalte measures it
+ * on each change, the fallback.
+ */
+const GROWS =
+	typeof CSS !== "undefined" && CSS.supports("field-sizing", "content");
+
 const STARTERS = [
 	"What is Ben building right now?",
 	"What has he done with ML in production?",
@@ -82,7 +90,7 @@ function Typing() {
 				<For each={[0, 150, 300]}>
 					{(delay) => (
 						<span
-							class="size-2 animate-bounce rounded-full bg-muted"
+							class="size-2 rounded-full bg-muted motion-safe:animate-bounce motion-reduce:animate-pulse"
 							style={{ "animation-delay": `${delay}ms` }}
 						/>
 					)}
@@ -246,21 +254,24 @@ export default function ChatPanel() {
 							aria-label="Message"
 							placeholder="Ask about Ben…"
 							rows={1}
-							autoResize
+							autoResize={!GROWS}
 							maxLength={MAX_MESSAGE_CHARS}
 							onKeyDown={(event: KeyboardEvent) => {
 								// Enter sends, Shift+Enter is a new line; leave IME composition alone.
+								// Safari reports the Enter that ends a composition with keyCode 229
+								// and isComposing already false.
 								if (
 									event.key === "Enter" &&
 									!event.shiftKey &&
-									!event.isComposing
+									!event.isComposing &&
+									event.keyCode !== 229
 								) {
 									event.preventDefault();
 									submit();
 								}
 							}}
 							// text-base (16px) keeps iOS Safari from zooming in on focus.
-							class="block max-h-40 min-h-11 w-full resize-none rounded-[1.375rem] border border-rule bg-wash px-4 py-2.5 text-base leading-normal text-ink placeholder:text-faint focus:border-rule-strong focus:outline-none"
+							class="block max-h-40 min-h-11 w-full resize-none field-sizing-content rounded-[1.375rem] border border-rule bg-wash px-4 py-2.5 text-base leading-normal text-ink placeholder:text-faint focus:border-rule-strong focus:outline-none"
 						/>
 					</TextField>
 					<Button
