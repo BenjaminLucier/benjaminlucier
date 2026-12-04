@@ -82,7 +82,7 @@ function Typing() {
 				<For each={[0, 150, 300]}>
 					{(delay) => (
 						<span
-							class="size-2 animate-bounce rounded-full bg-muted"
+							class="size-2 rounded-full bg-muted motion-safe:animate-bounce motion-reduce:animate-pulse"
 							style={{ "animation-delay": `${delay}ms` }}
 						/>
 					)}

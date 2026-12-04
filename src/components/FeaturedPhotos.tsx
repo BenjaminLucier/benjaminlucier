@@ -44,7 +44,7 @@ const ZOOM = 1.06;
  * The About photos, crossfading into one another in place every few seconds while
  * the one on show zooms in slowly. A click moves to the next photo straight away and
  * restarts the countdown. With reduced motion asked for, photos only change on a
- * click, instantly, and nothing zooms.
+ * click, still crossfading, and nothing zooms.
  */
 export default function FeaturedPhotos(props: { class?: string }) {
 	const [current, setCurrent] = createSignal(0);
@@ -93,7 +93,7 @@ export default function FeaturedPhotos(props: { class?: string }) {
 							alt={showing() ? photo.alt : ""}
 							width={photo.width}
 							height={photo.height}
-							class="absolute inset-0 size-full object-cover motion-reduce:transform-none! motion-reduce:transition-none!"
+							class="absolute inset-0 size-full object-cover motion-reduce:transform-none!"
 							style={{
 								"object-position": photo.position,
 								opacity: showing() ? 1 : 0,
