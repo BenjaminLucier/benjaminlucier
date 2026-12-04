@@ -2,8 +2,8 @@
 	"compilerOptions": {
 		"module": "esnext",
 		"moduleResolution": "bundler",
-		"target": "esnext",
-		"lib": ["esnext", "dom", "dom.iterable"],
+		"target": "ES2024",
+		"lib": ["ES2024", "DOM", "DOM.Iterable"],
 		"types": ["vite/client", "filesystem-routing/types", "node"],
 		"noEmit": true,
 		"allowImportingTsExtensions": true,
