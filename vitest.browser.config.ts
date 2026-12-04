@@ -16,11 +16,14 @@ export default defineConfig({
 		alias: { "~": new URL("./src", import.meta.url).pathname },
 		conditions: ["browser"],
 	},
-	// found late by Vite's scan, they would reload a test run mid-way
+	// found late by Vite's scan, it would reload a test run mid-way
 	optimizeDeps: { include: ["axe-core"] },
 	test: {
 		include: ["src/**/*.browser.test.{ts,tsx}"],
 		setupFiles: ["./src/lib/test-support/browser-setup.ts"],
+		// One file at a time per browser: side by side, a cold run failed a key press in Chromium
+		// with "Frame was detached" whenever the Header tests ran beside the others.
+		fileParallelism: false,
 		browser: {
 			enabled: true,
 			headless: true,
