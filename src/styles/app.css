@@ -237,22 +237,37 @@
 }
 
 /*
- * The chat dialog fades and rises in, and back out. Kobalte holds it in the DOM
- * until the exit animation ends (data-closed), so both directions play. With
- * reduced motion it only fades: there is still an animation for Kobalte to wait on.
+ * The chat dialog: a native modal <dialog> (ui/Dialog) taking the whole screen,
+ * so the UA's centred box with its border, padding and backdrop goes. It fades and
+ * rises in, and back out: the kit's presence holds it in the DOM until the exit
+ * animation ends (data-closing), so both directions play. With reduced motion it
+ * only fades.
  */
 @layer components {
-	.chat-dialog[data-expanded] {
+	.chat-dialog {
+		width: 100%;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		color: inherit;
+		overflow: visible;
+	}
+	.chat-dialog::backdrop {
+		background: transparent;
+	}
+	.chat-dialog[data-open] {
 		animation: chat-in 180ms ease-out;
 	}
-	.chat-dialog[data-closed] {
+	.chat-dialog[data-closing] {
 		animation: chat-out 140ms ease-in forwards;
 	}
 	@media (prefers-reduced-motion: no-preference) {
-		.chat-dialog[data-expanded] {
+		.chat-dialog[data-open] {
 			animation-name: chat-rise-in;
 		}
-		.chat-dialog[data-closed] {
+		.chat-dialog[data-closing] {
 			animation-name: chat-sink-out;
 		}
 	}

@@ -1,6 +1,6 @@
-import { Dialog } from "@kobalte/core/dialog";
 import Sparkles from "@lucide/solid/icons/sparkles";
-import { Loading, lazy } from "solid-js";
+import { createSignal, Loading, lazy } from "solid-js";
+import Dialog from "~/components/ui/Dialog";
 
 const loadPanel = () => import("./ChatPanel");
 /** The chat itself (and Turnstile) loads on first open, so no page pays for it. */
@@ -25,11 +25,23 @@ const triggers = {
 export default function ChatButton(props: {
 	placement: keyof typeof triggers;
 }) {
+	const [open, setOpen] = createSignal(false);
+	let trigger: HTMLButtonElement | undefined;
+	// one per placement, both on the page at once
+	const titleId = `chat-title-${props.placement}`;
+	const descriptionId = `chat-description-${props.placement}`;
 	return (
-		<Dialog>
-			<Dialog.Trigger
+		<>
+			<button
+				ref={(el) => {
+					trigger = el;
+				}}
+				type="button"
+				aria-haspopup="dialog"
+				aria-expanded={open() ? "true" : "false"}
 				aria-label="Ask about Ben (AI chat)"
 				title="Ask about Ben"
+				onClick={() => setOpen(true)}
 				// Start fetching the panel as soon as it's likely to be wanted.
 				onPointerEnter={loadPanel}
 				onFocus={loadPanel}
@@ -39,20 +51,30 @@ export default function ChatButton(props: {
 					size={props.placement === "floating" ? 24 : 18}
 					aria-hidden="true"
 				/>
-			</Dialog.Trigger>
-			<Dialog.Portal>
-				<Dialog.Content class="chat-dialog fixed inset-0 z-50 flex h-dvh flex-col bg-paper font-sans outline-none">
-					<Loading
-						fallback={
-							<p class="m-auto text-base text-muted" role="status">
-								Loading…
-							</p>
-						}
-					>
-						<ChatPanel />
-					</Loading>
-				</Dialog.Content>
-			</Dialog.Portal>
-		</Dialog>
+			</button>
+			<Dialog
+				open={open()}
+				onClose={() => setOpen(false)}
+				labelledBy={titleId}
+				describedBy={descriptionId}
+				initialFocus={(dialog) => dialog.querySelector("textarea")}
+				opener={() => trigger}
+				class="chat-dialog fixed inset-0 z-50 flex h-dvh flex-col bg-paper font-sans outline-none"
+			>
+				<Loading
+					fallback={
+						<p class="m-auto text-base text-muted" role="status">
+							Loading…
+						</p>
+					}
+				>
+					<ChatPanel
+						titleId={titleId}
+						descriptionId={descriptionId}
+						onClose={() => setOpen(false)}
+					/>
+				</Loading>
+			</Dialog>
+		</>
 	);
 }

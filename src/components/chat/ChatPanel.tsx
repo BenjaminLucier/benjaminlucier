@@ -1,11 +1,8 @@
-import { Button } from "@kobalte/core/button";
-import { Dialog } from "@kobalte/core/dialog";
-import { Link } from "@kobalte/core/link";
-import { TextField } from "@kobalte/core/text-field";
 import ArrowUp from "@lucide/solid/icons/arrow-up";
 import RotateCcw from "@lucide/solid/icons/rotate-ccw";
 import X from "@lucide/solid/icons/x";
 import { createEffect, createSignal, For, onSettled, Show } from "solid-js";
+import { isImeEnter } from "~/components/ui/behaviors/ime";
 import { MAX_MESSAGE_CHARS } from "~/lib/chat/protocol";
 import {
 	busy,
@@ -21,11 +18,17 @@ import { loadTurnstile } from "./turnstile";
 
 /**
  * Where the browser sizes a field to its content (`field-sizing`), the message box
- * grows by itself between its min and max heights; elsewhere Kobalte measures it
+ * grows by itself between its min and max heights; elsewhere `fitHeight` measures it
  * on each change, the fallback.
  */
 const GROWS =
 	typeof CSS !== "undefined" && CSS.supports("field-sizing", "content");
+
+/** Sets a textarea's height to its content's, borders included; max-height still caps it. */
+function fitHeight(el: HTMLTextAreaElement) {
+	el.style.height = "auto";
+	el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
+}
 
 const STARTERS = [
 	"What is Ben building right now?",
@@ -67,14 +70,14 @@ function Bubble(props: { entry: Entry }) {
 						typeof part === "string" ? (
 							part
 						) : (
-							<Link
+							<a
 								href={part.url}
 								target="_blank"
 								rel="noopener noreferrer"
 								class={mine() ? "text-paper underline" : "underline"}
 							>
 								{part.url.replace(/^https?:\/\//, "")}
-							</Link>
+							</a>
 						)
 					}
 				</For>
@@ -100,8 +103,15 @@ function Typing() {
 	);
 }
 
-/** The chat: messages, starters, errors and the input. Loaded on first open. */
-export default function ChatPanel() {
+/**
+ * The chat: messages, starters, errors and the input. Loaded on first open, inside the
+ * dialog `ChatButton` owns, which it names (`titleId`), describes (`descriptionId`) and closes.
+ */
+export default function ChatPanel(props: {
+	titleId: string;
+	descriptionId: string;
+	onClose: () => void;
+}) {
 	const [draft, setDraft] = createSignal("");
 	let scroller: HTMLDivElement | undefined;
 	let textarea: HTMLTextAreaElement | undefined;
@@ -131,6 +141,11 @@ export default function ChatPanel() {
 		return () => setChallengeHost(undefined);
 	});
 
+	// Sent or typed, the box fits what is left in it.
+	createEffect(draft, () => {
+		if (!GROWS && textarea) fitHeight(textarea);
+	});
+
 	createEffect(
 		() => [entries(), waiting(), notice()],
 		() => {
@@ -142,21 +157,24 @@ export default function ChatPanel() {
 		<>
 			<header class="border-b border-rule pt-[env(safe-area-inset-top)]">
 				<div class="mx-auto flex h-14 max-w-[44rem] items-center gap-1 px-2">
-					<Dialog.CloseButton
+					<button
+						type="button"
 						aria-label="Close chat"
+						onClick={() => props.onClose()}
 						class="inline-flex size-11 cursor-pointer items-center justify-center text-muted hover:text-ink"
 					>
 						<X size={20} aria-hidden="true" />
-					</Dialog.CloseButton>
+					</button>
 					<div class="flex-1 text-center">
-						<Dialog.Title class="text-base font-bold text-ink">
+						<h2 id={props.titleId} class="text-base font-bold text-ink">
 							Ask about Ben
-						</Dialog.Title>
-						<Dialog.Description class="text-xs text-muted">
+						</h2>
+						<p id={props.descriptionId} class="text-xs text-muted">
 							An AI assistant. It can be wrong.
-						</Dialog.Description>
+						</p>
 					</div>
-					<Button
+					<button
+						type="button"
 						aria-label="Start a new chat"
 						title="New chat"
 						disabled={entries().length === 0}
@@ -167,7 +185,7 @@ export default function ChatPanel() {
 						class="inline-flex size-11 cursor-pointer items-center justify-center text-muted hover:enabled:text-ink disabled:cursor-default disabled:opacity-0"
 					>
 						<RotateCcw size={18} aria-hidden="true" />
-					</Button>
+					</button>
 				</div>
 			</header>
 
@@ -192,12 +210,13 @@ export default function ChatPanel() {
 								<For each={STARTERS}>
 									{(starter) => (
 										<li>
-											<Button
+											<button
+												type="button"
 												onClick={() => submit(starter)}
 												class="cursor-pointer rounded-full border border-rule bg-wash px-3.5 py-2 text-sm text-ink transition-colors hover:border-rule-strong"
 											>
 												{starter}
-											</Button>
+											</button>
 										</li>
 									)}
 								</For>
@@ -220,12 +239,13 @@ export default function ChatPanel() {
 							>
 								<p class="max-w-sm">{n().text}</p>
 								<Show when={n().retry}>
-									<Button
+									<button
+										type="button"
 										onClick={retry}
 										class="cursor-pointer rounded-full border border-rule-strong px-3.5 py-1.5 text-sm font-medium text-ink hover:bg-wash"
 									>
 										Try again
-									</Button>
+									</button>
 								</Show>
 							</div>
 						)}
@@ -246,25 +266,25 @@ export default function ChatPanel() {
 						submit();
 					}}
 				>
-					<TextField value={draft()} onChange={setDraft} class="flex-1">
-						<TextField.TextArea
-							ref={(el: HTMLTextAreaElement) => {
+					<div class="flex-1">
+						<textarea
+							ref={(el) => {
 								textarea = el;
+							}}
+							value={draft()}
+							onInput={(event) => {
+								setDraft(event.currentTarget.value);
 							}}
 							aria-label="Message"
 							placeholder="Ask about Ben…"
 							rows={1}
-							autoResize={!GROWS}
-							maxLength={MAX_MESSAGE_CHARS}
-							onKeyDown={(event: KeyboardEvent) => {
+							maxlength={MAX_MESSAGE_CHARS}
+							onKeyDown={(event) => {
 								// Enter sends, Shift+Enter is a new line; leave IME composition alone.
-								// Safari reports the Enter that ends a composition with keyCode 229
-								// and isComposing already false.
 								if (
 									event.key === "Enter" &&
 									!event.shiftKey &&
-									!event.isComposing &&
-									event.keyCode !== 229
+									!isImeEnter(event)
 								) {
 									event.preventDefault();
 									submit();
@@ -273,15 +293,15 @@ export default function ChatPanel() {
 							// text-base (16px) keeps iOS Safari from zooming in on focus.
 							class="block max-h-40 min-h-11 w-full resize-none field-sizing-content rounded-[1.375rem] border border-rule bg-wash px-4 py-2.5 text-base leading-normal text-ink placeholder:text-faint focus:border-rule-strong focus:outline-none"
 						/>
-					</TextField>
-					<Button
+					</div>
+					<button
 						type="submit"
 						aria-label="Send"
 						disabled={!draft().trim() || busy()}
 						class="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-ink text-paper transition-opacity hover:enabled:opacity-85 disabled:cursor-not-allowed disabled:opacity-30"
 					>
 						<ArrowUp size={20} aria-hidden="true" />
-					</Button>
+					</button>
 				</form>
 			</footer>
 		</>

@@ -1,4 +1,3 @@
-import { Button } from "@kobalte/core/button";
 import { createSignal, For, onSettled } from "solid-js";
 
 /** Shown in this order. Square crops, so `position` picks what stays in frame. */
@@ -75,7 +74,7 @@ export default function FeaturedPhotos(props: { class?: string }) {
 	});
 
 	return (
-		<Button
+		<button
 			type="button"
 			onClick={() => {
 				next();
@@ -108,6 +107,6 @@ export default function FeaturedPhotos(props: { class?: string }) {
 					);
 				}}
 			</For>
-		</Button>
+		</button>
 	);
 }

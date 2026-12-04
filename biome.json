@@ -25,8 +25,15 @@
 		"enabled": true,
 		"rules": {
 			"preset": "recommended"
-		}
+		},
+		"domains": { "test": "none" }
 	},
+	"overrides": [
+		{
+			"includes": ["**/*.test.ts", "**/*.test.tsx"],
+			"linter": { "domains": { "test": "recommended" } }
+		}
+	],
 	"css": {
 		"parser": { "tailwindDirectives": true }
 	},

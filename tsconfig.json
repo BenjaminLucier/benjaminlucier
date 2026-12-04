@@ -22,5 +22,12 @@
 
 		"paths": { "~/*": ["./src/*"] }
 	},
-	"include": ["src", "plugins", "scripts", "vite.config.ts"]
+	"include": [
+		"src",
+		"plugins",
+		"scripts",
+		"vite.config.ts",
+		"vitest.config.ts",
+		"vitest.browser.config.ts"
+	]
 }
