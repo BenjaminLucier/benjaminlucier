@@ -30,10 +30,7 @@ export function smoothText(
 	let frame = 0;
 	let last = 0;
 	let ended = false;
-	let resolve = () => {};
-	const done = new Promise<void>((r) => {
-		resolve = r;
-	});
+	const { promise: done, resolve } = Promise.withResolvers<void>();
 
 	/** The first `n` characters, without splitting an emoji's surrogate pair. */
 	const upTo = (n: number) =>
