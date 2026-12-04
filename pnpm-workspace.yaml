@@ -9,9 +9,3 @@ permissions:
 skills:
   dirs:
     - .claude/skills
-
-# On Solid 2, DismissableLayer's onSettled runs before its ref is set, so no dialog, popover,
-# menu or tooltip ever joins Kobalte's layer stack: Escape and outside presses do nothing. The
-# patch registers the layer from an effect on the ref instead. Recheck on every Kobalte upgrade.
-patchedDependencies:
-  "@kobalte/core@2.0.0-alpha.5": patches/@kobalte__core@2.0.0-alpha.5.patch

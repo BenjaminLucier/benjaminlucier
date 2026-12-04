@@ -66,7 +66,7 @@ export default function Select<T extends string>(props: {
 		panel,
 		anchor: button,
 		source: button,
-		// where Kobalte's select put it: 8px below, as wide as the trigger, 8px inside the viewport
+		// 8px below, as wide as the trigger, kept 8px inside the viewport
 		position: () => ({
 			placement: "bottom-start",
 			gutter: 8,
@@ -148,7 +148,7 @@ export default function Select<T extends string>(props: {
 	};
 
 	return (
-		// A block around the trigger and its list, as Kobalte's root was, so rows lay out the same.
+		// a block around the trigger and its list, as the rows it sits in were laid out with
 		<div>
 			{/* Same h-11 as Button, so they line up in a row without any alignment tricks. */}
 			<button
