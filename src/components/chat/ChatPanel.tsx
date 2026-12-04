@@ -250,10 +250,13 @@ export default function ChatPanel() {
 							maxLength={MAX_MESSAGE_CHARS}
 							onKeyDown={(event: KeyboardEvent) => {
 								// Enter sends, Shift+Enter is a new line; leave IME composition alone.
+								// Safari reports the Enter that ends a composition with keyCode 229
+								// and isComposing already false.
 								if (
 									event.key === "Enter" &&
 									!event.shiftKey &&
-									!event.isComposing
+									!event.isComposing &&
+									event.keyCode !== 229
 								) {
 									event.preventDefault();
 									submit();
