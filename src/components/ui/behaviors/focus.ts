@@ -1,7 +1,5 @@
 /**
- * Focus for the kit's layers: in on open, and back to the opener on close. From incredible's
- * `ui/focus` and `ui/behaviors/focus`, without what the site has no use for (radio groups, focus
- * recovery in lists).
+ * Focus for the kit's layers: in on open, and back to the opener on close.
  */
 
 /** Elements that take Tab focus. */
