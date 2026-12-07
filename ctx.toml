@@ -1,5 +1,5 @@
-# Credentials for this project, used by `ctx` (dotfiles: stow/bin/.local/bin/ctx).
-# Production only: `ctx ops` uses envchain benjaminlucier-production, which
+# Credentials for this project, used by `logos ctx` (~/Code/logos).
+# Production only: `logos ctx ops` uses envchain benjaminlucier-production, which
 # holds CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
 namespace = "benjaminlucier"
 env = "production"

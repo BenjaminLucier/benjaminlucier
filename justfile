@@ -10,10 +10,10 @@ install:
 
 # Start the dev server, plus the Worker behind /api (the chatbot) on :8787.
 # Workers AI always runs remotely, even in dev, so the Worker needs Cloudflare
-# credentials (through `ctx`) and real chat replies spend real neurons.
+# credentials (through `logos ctx`) and real chat replies spend real neurons.
 dev:
     #!/usr/bin/env zsh
-    ctx ops pnpm dev:worker & worker=$!
+    logos ctx ops pnpm dev:worker & worker=$!
     trap 'kill $worker 2>/dev/null' EXIT
     pnpm dev
 
@@ -21,7 +21,7 @@ dev:
 update:
     pnpm update
 
-# Do everything, then deploy to Cloudflare Workers (Cloudflare credentials through `ctx`, see ctx.toml):
+# Do everything, then deploy to Cloudflare Workers (Cloudflare credentials through `logos ctx`, see ctx.toml):
 # clear caches, fix + lint + format, typecheck, CV (+ LinkedIn copy), thumbnails, build (with discovery), audit meta tags
 deploy:
     rm -rf dist .wrangler node_modules/.vite
@@ -32,4 +32,4 @@ deploy:
     pnpm thumbnails
     pnpm build
     pnpm check:meta
-    ctx ops pnpm deploy
+    logos ctx ops pnpm deploy
