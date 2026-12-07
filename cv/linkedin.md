@@ -79,10 +79,10 @@ Description (197/2000):
 - **End date:** (currently working here)
 - **Link (add under Media):** https://pxstud.io
 
-Description (194/2000):
+Description (177/2000):
 
 ```text
-• Pixel art and animation editor for web and desktop (Tauri), with premium cloud sync (Rust, SolidJS, TypeGPU).
+• Local-first pixel art and animation editor for web and desktop (TypeScript, SolidJS, Tauri).
 • Sandboxed Lua 5.4 (WASM) scripting engine for user-written tools and automation.
 ```
 

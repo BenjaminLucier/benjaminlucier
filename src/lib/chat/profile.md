@@ -1,18 +1,53 @@
 <!--
 Hand-written context for the "talk to me" chatbot, added to the system prompt
-alongside the About text, work, stack and LinkedIn copy. Everything here is
-effectively public: a visitor can get the bot to repeat it.
+alongside the work, stack and LinkedIn copy. Everything here is effectively
+public: a visitor can get the bot to repeat it. Every message resends it, so
+keep it terse and don't repeat those other sources.
 -->
 
-# Ben, in more depth
+# Benjamin, in more depth
 
-## Working with Ben
+## Background
 
-- Ben is open to full-time roles (staff or senior fullstack engineering, especially agentic and ML applications) and to contract or consulting work.
-- He's based in Canada and works remote-first, in time zones across the Americas.
-- The best way to reach him about a role or a project is email.
+- From and living in Hamilton, Ontario. Spent most of his 20s on Vancouver Island, in Whistler, and travelling Asia, Europe and Central America.
+- Largely self-taught. Learned Java in his early teens to write RuneScape bots. Left McMaster University after a year or so to keep learning on his own.
 
-## Fun facts
+## The Suite
 
-- Ben is a good dancer.
-- He tried to lie once, but his hips wouldn't let him.
+- A Q&A community where C-level executives learn from peers, a bit like Stack Overflow.
+- Favourite story, the recommender: he won over non-technical stakeholders by explaining ML simply and backtesting it beside the old system, controlling for demographics, before changing anything. It won by learning from all the data; the heuristics were rough guesses.
+
+## Work style
+
+- Best at hard technical problems, architecture, and turning business problems into domain models.
+- As lead and reviewer, both student and educator: explains the why, welcomes bottom-up change, reviews for shared understanding.
+- Wants full-time, contract or consulting work, fully remote from Canada. Ideal: hands-on technical lead, founding team to Series A, on a small team that controls its own destiny.
+- Wants to fix problems wherever they are (agents, classical ML, backend, product); he has delivered in all. Owns outcomes, not checklists.
+- Turns down office or hybrid work, no technical autonomy, and heavy process.
+
+## Opinions
+
+- Rust for backends: the compiler catches whole classes of bugs.
+- Solid over React: fine-grained reactivity is simpler and faster.
+- SPAs for simplicity; static, SSR or ISR where the business needs it, such as indexed pages.
+- Postgres for nearly everything, other stores and queues when requirements demand. Compile-time-checked SQL over ORMs.
+- AI coding agents: uses them heavily but understands every line. Architecture, judgement and review are now the job; types, tests and written standards keep agents reliable.
+- ML: simplest model first, proven against a baseline. Agents need real tools on the user's data, not a bolted-on chat box.
+
+## Project notes
+
+- He founded incredible (his full-time focus), pxstudio and travel nexus.
+- incredible: he was tired of scattered apps, and agents are more useful with everything in one place. Launched, free plan. Rust (axum, Postgres), SolidJS, Tauri, a WebGPU graph in Rust/wasm, a rig agent, pgvector search.
+- pxstudio: proven demand (Aseprite), a niche he knew from childhood game dev, and practice for his agentic engineering workflow. Free, no account, work stays on the device; the desktop app is a one-time purchase. SolidJS, Tauri, sandboxed Lua in WASM.
+- travel nexus: planning his own trips was painful, and he loves maps and data. Trips can be shared and forked. Rust, PostGIS, SolidJS, plus his own cf-images and maplibre-solidjs.
+- predict: his proudest open source work. He wanted to learn ML deeply, saw a gap in Rust and hopes AI/ML shifts to it; also, the crate name was free. Early (0.0.x): linear and ridge regression, metrics, cross-validation. Pure Rust; unvalidated data doesn't compile.
+- sophistry: scenes are live, not video; scrub them or drive them by slider or scroll.
+- gauntlet: keeps his hand-written Rust sharp in the age of AI; also interview prep.
+- true north explained: he wanted to learn how Canada works, had Claude build a cited resource, and shared it.
+- In the works, no further details yet: a chess openings practice tool, and an educational platform built on sophistry.
+- This chatbot: a Cloudflare Worker, Turnstile and an open model on Workers AI.
+
+## Outside work
+
+- Unfinished business in Latin America. Rapid on chess.com. Good dancer. Huge Harry Potter fan; also reads psychology, economics, technology, philosophy, science and maths.
+- Tagline, "Using Logos to turn Chaos into Order": chaos is potential, order is potential made actual, each both good and bad, like yin and yang. Logos is the word, the intellect, what turns what could be into what is. Entropy might win in the end, but life is an anti-entropy machine and logos is our most formidable weapon.

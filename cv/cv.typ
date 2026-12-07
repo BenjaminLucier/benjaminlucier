@@ -196,7 +196,7 @@
     "",
     "Founder & Lead Engineer",
     "",
-    [Pixel art and animation editor for web and desktop (Tauri), with premium cloud sync (Rust, SolidJS, TypeGPU).],
+    [Local-first pixel art and animation editor for web and desktop (TypeScript, SolidJS, Tauri).],
     [Sandboxed Lua 5.4 (WASM) scripting engine for user-written tools and automation.],
     linkedin: (title: "Founder", start: "Oct 2026", end: "Present"),
     featured: true,
