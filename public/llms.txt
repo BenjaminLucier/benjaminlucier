@@ -18,6 +18,7 @@ Benjamin Lucier builds applications end to end, from the database and backend to
 - [sophistry](https://sophistry.dev/): Manim-inspired, live maths animations and charts for the web, in TypeScript with SolidJS and React bindings.
 - [cf-images](https://github.com/BenjaminLucier/cf-rs/tree/main/crates/cf-images): An async Rust client for Cloudflare Images, published on crates.io as part of cf-rs.
 - [cf-stream](https://github.com/BenjaminLucier/cf-rs/tree/main/crates/cf-stream): An async Rust client for Cloudflare Stream, published on crates.io as part of cf-rs.
+- [stadiamaps](https://github.com/BenjaminLucier/stadiamaps): An unofficial async Rust client for the Stadia Maps API: geocoding, routing, elevation and time zones. Built for travel nexus.
 - [anzan](https://github.com/BenjaminLucier/anzan): A terminal trainer for mental math in Rust: timed drills, a stats dashboard and modes that find your weak spots.
 - [gauntlet](https://github.com/BenjaminLucier/gauntlet): 128 Rust practice problems in a terminal trainer that tests your code on save and times you against reference solutions.
 - [maplibre-solidjs](https://benjaminlucier.github.io/maplibre-solidjs/): SolidJS 2 components for MapLibre GL JS, typed and faithful to its API: every option, event, source, layer and control.

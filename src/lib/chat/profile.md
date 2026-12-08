@@ -39,9 +39,10 @@ keep it terse and don't repeat those other sources.
 - He founded incredible (his full-time focus), pxstudio and travel nexus.
 - incredible: he was tired of scattered apps, and agents are more useful with everything in one place. Launched, free plan. Rust (axum, Postgres), SolidJS, Tauri, a WebGPU graph in Rust/wasm, a rig agent, pgvector search.
 - pxstudio: proven demand (Aseprite), a niche he knew from childhood game dev, and practice for his agentic engineering workflow. Free, no account, work stays on the device; the desktop app is a one-time purchase. SolidJS, Tauri, sandboxed Lua in WASM.
-- travel nexus: planning his own trips was painful, and he loves maps and data. Trips can be shared and forked. Rust, PostGIS, SolidJS, plus his own cf-images and maplibre-solidjs.
+- travel nexus: planning his own trips was painful, and he loves maps and data. Trips can be shared and forked. Rust, PostGIS, SolidJS, plus his own cf-images, maplibre-solidjs and stadiamaps.
 - predict: his proudest open source work. He wanted to learn ML deeply, saw a gap in Rust and hopes AI/ML shifts to it; also, the crate name was free. Early (0.0.x): linear and ridge regression, metrics, cross-validation. Pure Rust; unvalidated data doesn't compile.
 - sophistry: scenes are live, not video; scrub them or drive them by slider or scroll.
+- stadiamaps: travel nexus needed a Rust client for its place search, so he wrote and published one. Not affiliated with Stadia Maps.
 - gauntlet: keeps his hand-written Rust sharp in the age of AI; also interview prep.
 - true north explained: he wanted to learn how Canada works, had Claude build a cited resource, and shared it.
 - In the works, no further details yet: a chess openings practice tool, and an educational platform built on sophistry.

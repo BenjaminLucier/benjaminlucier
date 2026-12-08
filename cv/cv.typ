@@ -163,12 +163,18 @@
     [Rust TUI with 128 practice problems tested on save, published on #link("https://crates.io/crates/gauntlet")[crates.io] and Homebrew.],
   )
   #entry(
+    "stadiamaps",
+    link("https://github.com/BenjaminLucier/stadiamaps")[github.com/BenjaminLucier/stadiamaps],
+    "Author & Maintainer",
+    "",
+    [Unofficial async Rust client for the Stadia Maps API, built for travel.nexus and published on #link("https://crates.io/crates/stadiamaps")[crates.io].],
+  )
+  #entry(
     "maplibre-solidjs",
     link("https://github.com/BenjaminLucier/maplibre-solidjs")[github.com/BenjaminLucier/maplibre-solidjs],
     "Author & Maintainer",
     "",
-    [Typed SolidJS 2 components covering MapLibre GL JS's options, events, sources, layers, markers and controls.],
-    [Published on #link("https://www.npmjs.com/package/maplibre-solidjs")[npm] with provenance, tested in Chromium against real MapLibre, with a #link("https://benjaminlucier.github.io/maplibre-solidjs/")[docs and examples site].],
+    [Typed SolidJS 2 components for MapLibre GL JS, published on #link("https://www.npmjs.com/package/maplibre-solidjs")[npm] with a #link("https://benjaminlucier.github.io/maplibre-solidjs/")[docs and examples site].],
   )
   #entry(
     "true north explained",

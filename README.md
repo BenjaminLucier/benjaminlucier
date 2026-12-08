@@ -38,6 +38,9 @@ means agentic functionality and machine learning in production.
   bindings.
 - [**cf-rs**](https://github.com/BenjaminLucier/cf-rs): async Rust clients for
   Cloudflare's media APIs, published as `cf-images` and `cf-stream`.
+- [**stadiamaps**](https://github.com/BenjaminLucier/stadiamaps): an unofficial
+  async Rust client for the Stadia Maps API, built for travel.nexus.
+  `cargo add stadiamaps`
 - [**anzan**](https://github.com/BenjaminLucier/anzan): a terminal trainer for
   mental math. `brew install BenjaminLucier/tap/anzan`
 - [**gauntlet**](https://github.com/BenjaminLucier/gauntlet): a terminal trainer

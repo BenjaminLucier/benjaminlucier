@@ -114,6 +114,19 @@ export const work: Work[] = [
 		thumbnail: { scene: "generative", options: { style: "ridgelines" } },
 	},
 	{
+		slug: "stadiamaps",
+		title: "stadiamaps",
+		summary:
+			"An unofficial async Rust client for the Stadia Maps API: geocoding, routing, elevation and time zones. Built for travel nexus.",
+		date: "2026-12-07",
+		href: "https://github.com/BenjaminLucier/stadiamaps",
+		links: {
+			repo: "https://github.com/BenjaminLucier/stadiamaps",
+			crate: "https://crates.io/crates/stadiamaps",
+		},
+		thumbnail: { scene: "generative", options: { style: "truchet" } },
+	},
+	{
 		slug: "anzan",
 		title: "anzan",
 		summary:

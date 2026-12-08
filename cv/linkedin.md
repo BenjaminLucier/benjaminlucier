@@ -46,10 +46,10 @@ Products I founded and built: useincredible.com, pxstud.io, travel.nexus
 
 - **Link:** https://github.com/BenjaminLucier
 
-Description (127 characters):
+Description (139 characters):
 
 ```text
-Open source projects I started and maintain: predict, sophistry, cf-rs, anzan, gauntlet, maplibre-solidjs, true north explained
+Open source projects I started and maintain: predict, sophistry, cf-rs, anzan, gauntlet, stadiamaps, maplibre-solidjs, true north explained
 ```
 
 ## Experience
