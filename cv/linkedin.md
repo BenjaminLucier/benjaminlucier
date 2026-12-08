@@ -18,10 +18,10 @@ Fullstack ML Engineer · Rust, Python, TypeScript
 
 _Profile → About → edit (pencil)._
 
-About (964/2600):
+About (935/2600):
 
 ```text
-I'm a founder and fullstack ML engineer who loves taking products from zero to one. I'm currently building Incredible full-time: one AI-powered workspace for notes, tasks, habits, fitness and flashcards, with an agent that works across all of it.
+I'm a founder and fullstack ML engineer who loves taking products from zero to one. I'm currently spending my time developing products with my own custom agent harness. You can see what they are at benjaminlucier.com.
 
 I architect and build entire applications end to end, from the database and backend to the frontend, cloud infrastructure and CI/CD, mostly in Rust, Python, TypeScript and SQL. At The Suite I put ML recommendation systems into production that lifted engagement by up to 36% over baseline, owned the core API and billing infrastructure behind more than $10M ARR, and helped scale the engineering team 5x.
 
@@ -30,61 +30,14 @@ I love an adventure: I've travelled to ~30 countries, circumnavigated Vancouver 
 
 ## Featured
 
-_Profile → Featured → + → Add a link, then paste the description._
+_Profile → Featured → + → Add a link, and leave the description empty._
 
-### Portfolio
-
-- **Link:** https://benjaminlucier.com/portfolio
-
-Description (72 characters):
-
-```text
-Products I founded and built: useincredible.com, pxstud.io, travel.nexus
-```
-
-### Open source
-
-- **Link:** https://github.com/BenjaminLucier
-
-Description (139 characters):
-
-```text
-Open source projects I started and maintain: predict, sophistry, cf-rs, anzan, gauntlet, stadiamaps, maplibre-solidjs, true north explained
-```
+- **Portfolio:** https://benjaminlucier.com/portfolio
+- **GitHub:** https://github.com/BenjaminLucier
 
 ## Experience
 
 _Profile → Add profile section → Add position._
-
-### Founder — useincredible.com
-
-- **Title:** Founder
-- **Company:** useincredible.com
-- **Start date:** Oct 2026
-- **End date:** (currently working here)
-- **Link (add under Media):** https://useincredible.com
-
-Description (197/2000):
-
-```text
-• Personal "everything app" unifying notes, goals, fitness, flashcards, habits, bases, files, canvas and AI chat.
-• Rust (axum, Postgres) API, SolidJS frontend and a WebGPU graph view in Rust/wasm.
-```
-
-### Founder — pxstud.io
-
-- **Title:** Founder
-- **Company:** pxstud.io
-- **Start date:** Oct 2026
-- **End date:** (currently working here)
-- **Link (add under Media):** https://pxstud.io
-
-Description (177/2000):
-
-```text
-• Local-first pixel art and animation editor for web and desktop (TypeScript, SolidJS, Tauri).
-• Sandboxed Lua 5.4 (WASM) scripting engine for user-written tools and automation.
-```
 
 ### Career break
 
@@ -92,13 +45,14 @@ _Profile → Add profile section → Add career break._
 
 - **Type:** Travel
 - **Start date:** Aug 2025
-- **End date:** Oct 2026
+- **End date:** (currently on this career break)
 
-Description (160 characters):
+Description (187 characters):
 
 ```text
 • Travelled through Central America and climbed several volcanoes.
 • Learned to ride a motorcycle, then rode it across North America a few days after buying it.
+• Worked on side projects.
 ```
 
 ### Senior Software Engineer, Machine Learning — The Suite

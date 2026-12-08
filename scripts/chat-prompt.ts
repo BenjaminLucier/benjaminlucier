@@ -21,17 +21,13 @@ const root = resolve(import.meta.dirname, "..");
 const OUT = "worker/system-prompt.ts";
 const read = (path: string) => readFileSync(resolve(root, path), "utf8");
 
-/**
- * Experience entries from the LinkedIn copy: heading, dates and the description.
- * His own products are left out: the project list and profile.md cover them.
- */
+/** Experience entries from the LinkedIn copy: heading, dates and the description. */
 function experience(): string {
 	const markdown = read("cv/linkedin.md");
 	const section = markdown.split(/^## Experience$/m)[1] ?? "";
 	return section
 		.split(/^### /m)
 		.slice(1)
-		.filter((entry) => !entry.startsWith("Founder"))
 		.map((entry) => {
 			const title = entry.split("\n", 1)[0]?.trim() ?? "";
 			const field = (name: string) =>

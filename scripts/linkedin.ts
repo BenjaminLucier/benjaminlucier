@@ -1,6 +1,5 @@
 // Writes cv/linkedin.md: the CV's work experience, laid out as LinkedIn's
-// profile form fields for copy-pasting by hand, plus the products and the
-// open source projects as one-line lists for two Featured cards.
+// profile form fields for copy-pasting by hand, plus the two Featured links.
 // Reads the `metadata(...) <cv>` tags in cv/cv.typ through `typst eval`, and
 // the About text from src/lib/about.ts, which the home page also renders.
 // Usage: node scripts/linkedin.ts
@@ -18,9 +17,6 @@ const DESCRIPTION_LIMIT = 2000;
 const HEADLINE_LIMIT = 220;
 /** LinkedIn's limit on the About section. */
 const ABOUT_LIMIT = 2600;
-/** The CV sections whose entries make up the two Featured lists. */
-const OPEN_SOURCE = "Open Source";
-const PROJECTS = "Projects";
 
 /** Typst content as `typst eval` serializes it. */
 type Content =
@@ -43,10 +39,8 @@ type Tag =
 			sub: Content;
 			aside2: Content;
 			bullets: Content[];
-			/** False leaves the entry out; a Job lists it under Experience. */
-			linkedin: boolean | Job;
-			/** Listed on the portfolio Featured card (Projects only). */
-			featured: boolean;
+			/** False leaves the entry out. */
+			linkedin: boolean;
 	  }
 	| {
 			kind: "career-break";
@@ -58,13 +52,6 @@ type Tag =
 
 type Entry = Extract<Tag, { kind: "entry" }>;
 
-/** A CV project listed as a LinkedIn position, with the project as the company. */
-interface Job {
-	title: string;
-	start: string;
-	end: string;
-}
-
 /** The fields of a LinkedIn position. */
 interface Position {
 	title: string;
@@ -72,7 +59,6 @@ interface Position {
 	location: string;
 	start: string;
 	end: string;
-	url?: string | undefined;
 	bullets: string[];
 }
 
@@ -96,13 +82,6 @@ function text(c: Content): string {
 			// link, strong, emph and similar wrap a body.
 			return c.body ? text(c.body) : "";
 	}
-}
-
-/** The URL of a link, if the content is (or wraps) one. */
-function href(c: Content): string | undefined {
-	if (typeof c === "string") return undefined;
-	if (c.func === "link") return c.dest;
-	return (c.children ?? []).map(href).find(Boolean);
 }
 
 function description(lines: string[]): string {
@@ -135,7 +114,6 @@ function position(p: Position): string {
 		`- **Start date:** ${p.start}`,
 		`- **End date:** ${p.end !== "Present" ? p.end : "(currently working here)"}`,
 	);
-	if (p.url) out.push(`- **Link (add under Media):** ${p.url}`);
 	out.push("", describe(p.bullets));
 	return out.join("\n");
 }
@@ -154,52 +132,13 @@ function experience(e: Entry): string {
 	});
 }
 
-/** A CV project as a LinkedIn position; its role line becomes the title. */
-function job(e: Entry, j: Job): string {
-	return position({
-		...j,
-		company: text(e.title),
-		location: "",
-		url: href(e.aside) ?? href(e.title),
-		bullets: e.bullets.map(text),
-	});
-}
-
-/**
- * One Featured card: a link to add, and its description, which LinkedIn
- * shows only a few lines of, so just a lead-in and the names inline.
- */
-function featuredCard(
-	name: string,
-	link: string,
-	lead: string,
-	entries: Entry[],
-): string {
-	const body = `${lead}: ${entries.map((e) => text(e.title)).join(", ")}`;
-	return [
-		`### ${name}\n`,
-		`- **Link:** ${link}`,
-		"",
-		field(`Description (${body.length} characters)`, body),
-	].join("\n");
-}
-
-function featuredSection(products: Entry[], openSource: Entry[]): string {
+/** The Featured cards are links only, with no descriptions. */
+function featuredSection(): string {
 	return [
 		"## Featured\n",
-		"_Profile → Featured → + → Add a link, then paste the description._\n",
-		featuredCard(
-			"Portfolio",
-			"https://benjaminlucier.com/portfolio",
-			"Products I founded and built",
-			products,
-		),
-		featuredCard(
-			"Open source",
-			"https://github.com/BenjaminLucier",
-			"Open source projects I started and maintain",
-			openSource,
-		),
+		"_Profile → Featured → + → Add a link, and leave the description empty._\n",
+		"- **Portfolio:** https://benjaminlucier.com/portfolio",
+		"- **GitHub:** https://github.com/BenjaminLucier\n",
 	].join("\n");
 }
 
@@ -235,7 +174,7 @@ function careerBreak(b: Extract<Tag, { kind: "career-break" }>): string {
 		"_Profile → Add profile section → Add career break._\n",
 		`- **Type:** ${b.type}`,
 		`- **Start date:** ${b.start}`,
-		`- **End date:** ${b.end}`,
+		`- **End date:** ${b.end !== "Present" ? b.end : "(currently on this career break)"}`,
 		"",
 		field(`Description (${body.length} characters)`, body),
 	];
@@ -261,36 +200,20 @@ export function linkedin(root = process.cwd()): string {
 	);
 	const tags = JSON.parse(json) as Tag[];
 
-	// Rendered entries per LinkedIn heading, in CV order. Projects marked as
-	// jobs go to the top of Experience, since they're the most recent. Projects
-	// marked featured: true and every open source entry go to the Featured
-	// lists; nothing else from those sections is listed.
+	// Rendered entries per LinkedIn heading, in CV order.
 	const sections = new Map<string, { note: string; items: string[] }>();
-	const jobs: string[] = [];
-	const products: Entry[] = [];
-	const openSource: Entry[] = [];
-	let title = "";
 	let section: (typeof SECTIONS)[string] | undefined;
 	for (const tag of tags) {
 		if (tag.kind === "section") {
-			title = tag.title;
 			section = SECTIONS[tag.title];
 			if (section && !sections.has(section.heading))
 				sections.set(section.heading, { note: section.note, items: [] });
 		} else if (tag.kind === "career-break") {
 			sections.get(section?.heading ?? "")?.items.push(careerBreak(tag));
-		} else if (title === PROJECTS && tag.featured) {
-			products.push(tag);
-			if (typeof tag.linkedin === "object") jobs.push(job(tag, tag.linkedin));
-		} else if (typeof tag.linkedin === "object") {
-			jobs.push(job(tag, tag.linkedin));
-		} else if (title === OPEN_SOURCE && tag.linkedin) {
-			openSource.push(tag);
 		} else if (section && tag.linkedin) {
 			sections.get(section.heading)?.items.push(section.render(tag));
 		}
 	}
-	sections.get("Experience")?.items.unshift(...jobs);
 
 	const parts = [
 		"# LinkedIn copy\n",
@@ -298,7 +221,7 @@ export function linkedin(root = process.cwd()): string {
 		"Fields for the LinkedIn profile forms, newest first, in the same order as the CV.\n",
 	];
 	parts.push(headlineSection(), aboutSection());
-	parts.push(featuredSection(products, openSource));
+	parts.push(featuredSection());
 	for (const [heading, { note, items }] of sections) {
 		if (items.length > 0)
 			parts.push(`## ${heading}\n`, `_${note}_\n`, ...items);

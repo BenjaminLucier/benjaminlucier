@@ -15,13 +15,9 @@
 }
 
 // row 1: title + right-aligned aside; row 2: italic sub + right-aligned aside; then bullets
-// `linkedin` only affects cv/linkedin.md, not the PDF: `false` leaves the entry out,
-// and a dictionary lists it under LinkedIn Experience instead, as
-// (title: ..., start: ..., end: ...), with the entry's title as the company.
-// `featured: true`, also LinkedIn only, lists a project on the portfolio
-// Featured card (every open source entry goes on the open source one).
-#let entry(title, aside, sub, aside2, linkedin: true, featured: false, ..bullets) = block(breakable: false, above: 0.95em, below: 0em)[
-  #metadata((kind: "entry", title: title, aside: aside, sub: sub, aside2: aside2, bullets: bullets.pos(), linkedin: linkedin, featured: featured)) <cv>
+// `linkedin` only affects cv/linkedin.md, not the PDF: `false` leaves the entry out.
+#let entry(title, aside, sub, aside2, linkedin: true, ..bullets) = block(breakable: false, above: 0.95em, below: 0em)[
+  #metadata((kind: "entry", title: title, aside: aside, sub: sub, aside2: aside2, bullets: bullets.pos(), linkedin: linkedin)) <cv>
   #grid(
     columns: (1fr, auto),
     strong(title), aside,
@@ -81,9 +77,10 @@
   #career-break(
     "Travel",
     "Aug 2025",
-    "Oct 2026",
+    "Present",
     [Travelled through Central America and climbed several volcanoes.],
     [Learned to ride a motorcycle, then rode it across North America a few days after buying it.],
+    [Worked on side projects.],
   )
   #entry(
     "Lead AI Application Engineer",
@@ -194,8 +191,6 @@
     "",
     [Personal "everything app" unifying notes, goals, fitness, flashcards, habits, bases, files, canvas and AI chat.],
     [Rust (axum, Postgres) API, SolidJS frontend and a WebGPU graph view in Rust/wasm.],
-    linkedin: (title: "Founder", start: "Oct 2026", end: "Present"),
-    featured: true,
   )
   #entry(
     link("https://pxstud.io")[pxstud.io],
@@ -204,8 +199,6 @@
     "",
     [Local-first pixel art and animation editor for web and desktop (TypeScript, SolidJS, Tauri).],
     [Sandboxed Lua 5.4 (WASM) scripting engine for user-written tools and automation.],
-    linkedin: (title: "Founder", start: "Oct 2026", end: "Present"),
-    featured: true,
   )
   #entry(
     link("https://travel.nexus")[travel.nexus],
@@ -214,7 +207,6 @@
     "",
     [Map-first trip planner with shareable, forkable trips and place collections, per-place climate data and Stripe billing.],
     [Built a Rust data pipeline over \~1 TB of OpenStreetMap, Wikidata, Wikipedia and CHELSA climate data to curate places into PostGIS.],
-    featured: true,
   )
   #entry(
     link("https://benjaminlucier.com")[benjaminlucier.com],

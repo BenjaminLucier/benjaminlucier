@@ -5,12 +5,17 @@ export const headline = "Fullstack ML Engineer · Rust, Python, TypeScript";
 export const openTo =
 	"Staff / Senior Fullstack SWE · Agentic / ML Applications · Fulltime, Remote, Americas";
 
-/** Part of a paragraph: plain text, or text that the home page links. */
-export type Span = string | { text: string; href: string };
+/**
+ * Part of a paragraph: plain text, or text that the home page links.
+ * `linkedin` replaces that text in the LinkedIn copy.
+ */
+export type Span = string | { text: string; href: string; linkedin?: string };
 
 /** Plain text of a paragraph, without its links (for LinkedIn). */
 export const plain = (paragraph: Span[]) =>
-	paragraph.map((s) => (typeof s === "string" ? s : s.text)).join("");
+	paragraph
+		.map((s) => (typeof s === "string" ? s : (s.linkedin ?? s.text)))
+		.join("");
 
 /**
  * The About text, one array per paragraph. The home page renders it with its
@@ -18,9 +23,13 @@ export const plain = (paragraph: Span[]) =>
  */
 export const about: Span[][] = [
 	[
-		"I'm a founder and fullstack ML engineer who loves taking products from zero to one. I'm currently building ",
-		{ text: "Incredible", href: "https://useincredible.com" },
-		" full-time: one AI-powered workspace for notes, tasks, habits, fitness and flashcards, with an agent that works across all of it.",
+		"I'm a founder and fullstack ML engineer who loves taking products from zero to one. I'm currently spending my time developing products with my own custom agent harness. ",
+		{
+			text: "Check them out in my portfolio section",
+			href: "/portfolio",
+			linkedin: "You can see what they are at benjaminlucier.com",
+		},
+		".",
 	],
 	[
 		"I architect and build entire applications end to end, from the database and backend to the frontend, cloud infrastructure and CI/CD, mostly in Rust, Python, TypeScript and SQL. At ",
