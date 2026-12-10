@@ -32,21 +32,11 @@ means agentic functionality and machine learning in production.
 
 ### Rust machine learning
 
-- [**predict**](https://predict.rs): a batteries-included machine
-  learning framework for Rust, with a consistent, scikit-learn-style API.
-  `cargo add predict`
-- [**recommend**](https://github.com/BenjaminLucier/recommend): recommender
-  systems for Rust, from rows of users and items to recommendations: ItemKNN,
-  EASE, ALS and more. `cargo add recommend`
-- [**reinforcement**](https://github.com/BenjaminLucier/reinforcement):
-  traditional reinforcement learning for Rust, with no neural networks: SARSA,
-  Q-learning, Monte Carlo and more. `cargo add reinforcement`
-- [**evaluate**](https://github.com/BenjaminLucier/evaluate): an evaluation
-  harness for LLM applications and agents, with your own types, any provider,
-  and scores with confidence intervals. `cargo add evaluate`
-- [**intellect**](https://github.com/BenjaminLucier/intellect): a minimal,
-  pluggable skeleton for agentic applications in Rust: models, tools run in
-  parallel, hooks, stores and MCP. `cargo add intellect`
+- [**predict**](https://predict.rs): supervised and unsupervised machine learning. `cargo add predict`
+- [**recommend**](https://github.com/BenjaminLucier/recommend): recommender systems. `cargo add recommend`
+- [**reinforcement**](https://github.com/BenjaminLucier/reinforcement): reinforcement learning. `cargo add reinforcement`
+- [**evaluate**](https://github.com/BenjaminLucier/evaluate): evals for LLM apps and agents. `cargo add evaluate`
+- [**intellect**](https://github.com/BenjaminLucier/intellect): a minimal agent framework. `cargo add intellect`
 
 ### SDKs and wrappers
 
