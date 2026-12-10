@@ -42,9 +42,8 @@ means agentic functionality and machine learning in production.
 
 - [**cf-rs**](https://github.com/BenjaminLucier/cf-rs): async Rust clients for
   Cloudflare's media APIs, published as `cf-images` and `cf-stream`.
-- [**stadiamaps**](https://github.com/BenjaminLucier/stadiamaps): an unofficial
-  async Rust client for the Stadia Maps API, built for travel.nexus.
-  `cargo add stadiamaps`
+- [**stadiamaps**](https://github.com/BenjaminLucier/stadiamaps): an async Rust
+  client for the Stadia Maps API, published as `stadiamaps`.
 - [**maplibre-solidjs**](https://benjaminlucier.github.io/maplibre-solidjs/):
   SolidJS 2 components for MapLibre GL JS, typed and faithful to its API.
   `pnpm add maplibre-solidjs`

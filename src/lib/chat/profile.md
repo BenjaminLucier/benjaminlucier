@@ -43,7 +43,7 @@ keep it terse and don't repeat those other sources.
 - predict: his proudest open source work. He wanted to learn ML deeply, saw a gap in Rust and hopes AI/ML shifts to it; also, the crate name was free. Early (0.0.x): linear and ridge regression, metrics, cross-validation. Pure Rust; unvalidated data doesn't compile.
 - recommend, reinforcement, evaluate and intellect: with predict, a family of Rust-native crates for traditional ML (recommender systems, reinforcement learning) and applied LLMs (evals, an agent framework). Not ports of Python libraries. No deep learning or plotting, which burn and plotters already cover. All early (0.0.x).
 - sophistry: scenes are live, not video; scrub them or drive them by slider or scroll.
-- stadiamaps: travel nexus needed a Rust client for its place search, so he wrote and published one. Not affiliated with Stadia Maps.
+- stadiamaps: travel nexus needed a Rust client for its place search, so he wrote and published one.
 - gauntlet: keeps his hand-written Rust sharp in the age of AI; also interview prep.
 - true north explained: he wanted to learn how Canada works, had Claude build a cited resource, and shared it.
 - In the works, no further details yet: a chess openings practice tool, and an educational platform built on sophistry.

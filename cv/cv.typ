@@ -149,7 +149,7 @@
     link("https://github.com/BenjaminLucier/stadiamaps")[github.com/BenjaminLucier/stadiamaps],
     "Author & Maintainer",
     "",
-    [Unofficial async Rust client for the Stadia Maps API, built for travel.nexus and published on #link("https://crates.io/crates/stadiamaps")[crates.io].],
+    [Published `stadiamaps`, an async Rust client for the Stadia Maps API, on #link("https://crates.io/crates/stadiamaps")[crates.io] with CI and automated releases.],
   )
   #entry(
     "maplibre-solidjs",

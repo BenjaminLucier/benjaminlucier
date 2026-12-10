@@ -213,7 +213,7 @@ const entries: Work[] = [
 		title: "stadiamaps",
 		group: "sdks",
 		summary:
-			"An unofficial async Rust client for the Stadia Maps API: geocoding, routing, elevation and time zones. Built for travel nexus.",
+			"An async Rust client for the Stadia Maps API, published on crates.io.",
 		date: "2026-12-07",
 		href: "https://github.com/BenjaminLucier/stadiamaps",
 		links: {
