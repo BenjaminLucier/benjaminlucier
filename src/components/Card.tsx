@@ -1,4 +1,4 @@
-import type { JSX } from "@solidjs/web";
+import { dynamic, type JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 import {
 	IMAGE_HEIGHT,
@@ -28,7 +28,10 @@ export default function Card(props: {
 	title: string;
 	summary: string;
 	lead?: boolean | undefined;
+	/** The title's heading level, under the page's own headings. Defaults to 2. */
+	level?: 2 | 3 | 4 | undefined;
 }) {
+	const Heading = dynamic(() => `h${props.level ?? 2}` as const);
 	return (
 		<article class="group relative flex flex-col pb-6">
 			{/* Two images swapped with the site theme: it is a data-mode attribute, which a <picture> media query can't follow. */}
@@ -58,7 +61,7 @@ export default function Card(props: {
 				<span class="meta mb-1">{props.meta}</span>
 			</Show>
 			<div class="flex items-center gap-x-2">
-				<h2
+				<Heading
 					class={`font-bold leading-snug tracking-tight text-ink group-hover:text-link ${
 						props.lead ? "text-4xl" : "text-2xl"
 					}`}
@@ -71,7 +74,7 @@ export default function Card(props: {
 					>
 						{props.title}
 					</a>
-				</h2>
+				</Heading>
 				<Show when={props.actions}>
 					<div class="relative z-10 ml-auto flex items-center">
 						{props.actions}

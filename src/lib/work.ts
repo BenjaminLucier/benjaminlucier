@@ -11,12 +11,35 @@ export interface WorkLinks {
 	npm?: string;
 }
 
+/**
+ * Where an entry is listed. Products come first; the rest are the open-source groups, in the
+ * order the portfolio, README and discovery files show them.
+ */
+export type WorkGroup = "products" | "ml" | "sdks" | "terminal" | "other";
+
+export const workSections: {
+	title: string;
+	groups: { id: WorkGroup; title?: string }[];
+}[] = [
+	{ title: "Products", groups: [{ id: "products" }] },
+	{
+		title: "Open source",
+		groups: [
+			{ id: "ml", title: "Rust machine learning" },
+			{ id: "sdks", title: "SDKs and wrappers" },
+			{ id: "terminal", title: "Terminal apps" },
+			{ id: "other", title: "Other" },
+		],
+	},
+];
+
 export interface Work {
 	slug: string;
 	title: string;
 	summary: string;
 	/** ISO date, YYYY-MM-DD, of the latest change; dates the sitemap. */
 	date: string;
+	group: WorkGroup;
 	/** Where the work lives; the card links straight to it. A path (`/…`) stays on this site. */
 	href: string;
 	/** Shown as icon links in the card's corner, in this order; `href` stays the card's own link. */
@@ -27,10 +50,11 @@ export interface Work {
 	thumbnail: Thumbnail;
 }
 
-export const work: Work[] = [
+const entries: Work[] = [
 	{
 		slug: "incredible",
 		title: "incredible",
+		group: "products",
 		summary:
 			"A personal everything app: notes, typed tables, goals, fitness, flashcards and AI chat in one workspace.",
 		date: "2026-10-13",
@@ -42,6 +66,7 @@ export const work: Work[] = [
 	{
 		slug: "pxstudio",
 		title: "pxstudio",
+		group: "products",
 		summary:
 			"A pixel art and animation editor for the browser or desktop that works offline and is scriptable in Lua.",
 		date: "2026-10-19",
@@ -53,6 +78,7 @@ export const work: Work[] = [
 	{
 		slug: "predict",
 		title: "predict",
+		group: "ml",
 		summary:
 			"A batteries-included machine learning framework for Rust, with a consistent, scikit-learn-style API.",
 		date: "2026-11-18",
@@ -73,8 +99,75 @@ export const work: Work[] = [
 		},
 	},
 	{
+		slug: "recommend",
+		title: "recommend",
+		group: "ml",
+		summary:
+			"Recommender systems for Rust, from rows of users and items to recommendations: ItemKNN, EASE, ALS and more.",
+		date: "2026-12-10",
+		href: "https://github.com/BenjaminLucier/recommend",
+		links: {
+			repo: "https://github.com/BenjaminLucier/recommend",
+			crate: "https://crates.io/crates/recommend",
+		},
+		// Truncated SVD, the matrix factorisation behind collaborative filtering.
+		thumbnail: {
+			scene: "formula",
+			options: { tex: "R \\approx U \\Sigma V^{\\top}" },
+		},
+	},
+	{
+		slug: "reinforcement",
+		title: "reinforcement",
+		group: "ml",
+		summary:
+			"Traditional reinforcement learning for Rust, with no neural networks: SARSA, Q-learning, Monte Carlo and more.",
+		date: "2026-12-10",
+		href: "https://github.com/BenjaminLucier/reinforcement",
+		links: {
+			repo: "https://github.com/BenjaminLucier/reinforcement",
+			crate: "https://crates.io/crates/reinforcement",
+		},
+		// The Bellman optimality equation, which Q-learning solves by sampling.
+		thumbnail: {
+			scene: "formula",
+			options: {
+				tex: "Q^*(s,a) = \\mathbb{E}\\big[\\, r + \\gamma \\max\\limits_{a'} Q^*(s',a') \\,\\big]",
+			},
+		},
+	},
+	{
+		slug: "evaluate",
+		title: "evaluate",
+		group: "ml",
+		summary:
+			"An evaluation harness for LLM applications and agents in Rust: your own types, any provider, and scores with confidence intervals.",
+		date: "2026-12-10",
+		href: "https://github.com/BenjaminLucier/evaluate",
+		links: {
+			repo: "https://github.com/BenjaminLucier/evaluate",
+			crate: "https://crates.io/crates/evaluate",
+		},
+		thumbnail: { scene: "intervals" },
+	},
+	{
+		slug: "intellect",
+		title: "intellect",
+		group: "ml",
+		summary:
+			"A minimal, pluggable skeleton for agentic applications in Rust: models, tools run in parallel, hooks, stores and MCP.",
+		date: "2026-12-10",
+		href: "https://github.com/BenjaminLucier/intellect",
+		links: {
+			repo: "https://github.com/BenjaminLucier/intellect",
+			crate: "https://crates.io/crates/intellect",
+		},
+		thumbnail: { scene: "agent" },
+	},
+	{
 		slug: "sophistry",
 		title: "sophistry",
+		group: "other",
 		summary:
 			"Manim-inspired, live maths animations and charts for the web, in TypeScript with SolidJS and React bindings.",
 		date: "2026-10-31",
@@ -90,6 +183,7 @@ export const work: Work[] = [
 	{
 		slug: "cf-images",
 		title: "cf-images",
+		group: "sdks",
 		summary:
 			"An async Rust client for Cloudflare Images, published on crates.io as part of cf-rs.",
 		date: "2026-10-21",
@@ -103,6 +197,7 @@ export const work: Work[] = [
 	{
 		slug: "cf-stream",
 		title: "cf-stream",
+		group: "sdks",
 		summary:
 			"An async Rust client for Cloudflare Stream, published on crates.io as part of cf-rs.",
 		date: "2026-10-21",
@@ -116,6 +211,7 @@ export const work: Work[] = [
 	{
 		slug: "stadiamaps",
 		title: "stadiamaps",
+		group: "sdks",
 		summary:
 			"An unofficial async Rust client for the Stadia Maps API: geocoding, routing, elevation and time zones. Built for travel nexus.",
 		date: "2026-12-07",
@@ -129,6 +225,7 @@ export const work: Work[] = [
 	{
 		slug: "anzan",
 		title: "anzan",
+		group: "terminal",
 		summary:
 			"A terminal trainer for mental math in Rust: timed drills, a stats dashboard and modes that find your weak spots.",
 		date: "2026-11-13",
@@ -142,6 +239,7 @@ export const work: Work[] = [
 	{
 		slug: "gauntlet",
 		title: "gauntlet",
+		group: "terminal",
 		summary:
 			"128 Rust practice problems in a terminal trainer that tests your code on save and times you against reference solutions.",
 		date: "2026-11-16",
@@ -155,6 +253,7 @@ export const work: Work[] = [
 	{
 		slug: "maplibre-solidjs",
 		title: "maplibre-solidjs",
+		group: "sdks",
 		summary:
 			"SolidJS 2 components for MapLibre GL JS, typed and faithful to its API: every option, event, source, layer and control.",
 		date: "2026-11-18",
@@ -169,6 +268,7 @@ export const work: Work[] = [
 	{
 		slug: "truenorthexplained",
 		title: "true north explained",
+		group: "other",
 		summary:
 			"A plain-language guide to how Canada works, legally and politically, with a short quiz at the end of every page.",
 		date: "2026-11-25",
@@ -182,6 +282,7 @@ export const work: Work[] = [
 	{
 		slug: "travel-nexus",
 		title: "travel nexus",
+		group: "products",
 		summary:
 			"A map-first trip planner with shareable trips and places curated from the whole OpenStreetMap planet.",
 		date: "2026-10-01",
@@ -192,6 +293,7 @@ export const work: Work[] = [
 	{
 		slug: "pathfinding",
 		title: "pathfinding",
+		group: "other",
 		summary:
 			"A visualizer that races A*, Dijkstra, BFS and DFS on the same maze, drawn both as a grid and as a graph.",
 		date: "2026-11-13",
@@ -211,6 +313,7 @@ export const work: Work[] = [
 	{
 		slug: "benjaminlucier",
 		title: "portfolio",
+		group: "other",
 		summary:
 			"This site: my portfolio, CV and stack, rendered at build time to static HTML.",
 		date: "2026-10-08",
@@ -222,5 +325,12 @@ export const work: Work[] = [
 		thumbnail: { scene: "circumpunct" },
 	},
 ];
+
+const groupOrder = workSections.flatMap((s) => s.groups.map((g) => g.id));
+
+/** Every entry, by section and group; within a group, in the order written above. */
+export const work: Work[] = entries.toSorted(
+	(a, b) => groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group),
+);
 
 export const getWork = (slug: string) => work.find((w) => w.slug === slug);

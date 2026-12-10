@@ -41,6 +41,7 @@ keep it terse and don't repeat those other sources.
 - pxstudio: proven demand (Aseprite), a niche he knew from childhood game dev, and practice for his agentic engineering workflow. Free, no account, work stays on the device; the desktop app is a one-time purchase. SolidJS, Tauri, sandboxed Lua in WASM.
 - travel nexus: planning his own trips was painful, and he loves maps and data. Trips can be shared and forked. Rust, PostGIS, SolidJS, plus his own cf-images, maplibre-solidjs and stadiamaps.
 - predict: his proudest open source work. He wanted to learn ML deeply, saw a gap in Rust and hopes AI/ML shifts to it; also, the crate name was free. Early (0.0.x): linear and ridge regression, metrics, cross-validation. Pure Rust; unvalidated data doesn't compile.
+- recommend, reinforcement, evaluate and intellect: with predict, a family of Rust-native crates for traditional ML (recommender systems, reinforcement learning) and applied LLMs (evals, an agent framework). Not ports of Python libraries. No deep learning or plotting, which burn and plotters already cover. All early (0.0.x).
 - sophistry: scenes are live, not video; scrub them or drive them by slider or scroll.
 - stadiamaps: travel nexus needed a Rust client for its place search, so he wrote and published one. Not affiliated with Stadia Maps.
 - gauntlet: keeps his hand-written Rust sharp in the age of AI; also interview prep.

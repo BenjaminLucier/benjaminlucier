@@ -74,7 +74,7 @@ export default function Home() {
 					</h2>
 					<div class="grid gap-x-10 gap-y-10 md:grid-cols-3">
 						<For each={work.filter((w) => w.featured)}>
-							{(w) => <WorkCard work={w} />}
+							{(w) => <WorkCard work={w} level={3} />}
 						</For>
 					</div>
 				</section>

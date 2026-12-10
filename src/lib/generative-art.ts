@@ -740,3 +740,195 @@ export function drawCompassScene(
 	ctx.arc(cx, cy, r * 0.035, 0, TAU);
 	ctx.fill();
 }
+
+/**
+ * An agent's loop: a model at the centre, calling the tools on a ring around it (three at
+ * once, as tool calls made together run in parallel), and the arrow of the loop that brings
+ * their results back.
+ */
+export function drawAgentScene(ctx: CanvasRenderingContext2D, size: SceneSize) {
+	const palette = palettes[currentMode()];
+	const { width, height } = size;
+	const cx = width / 2;
+	const cy = height / 2;
+	const r = height * 0.38;
+	const tools = 7;
+	const active = new Set([0, 2, 3]);
+	const turn = -TAU / 4 + TAU / (tools * 2);
+	const at = (i: number, radius: number): Point => [
+		cx + radius * Math.cos(turn + (i * TAU) / tools),
+		cy + radius * Math.sin(turn + (i * TAU) / tools),
+	];
+
+	ctx.fillStyle = palette.background;
+	ctx.fillRect(0, 0, width, height);
+	ctx.lineCap = "round";
+	ctx.lineJoin = "round";
+
+	// The outer ring the tools sit on.
+	ctx.strokeStyle = palette.link;
+	ctx.globalAlpha = 0.35;
+	ctx.lineWidth = 1.5;
+	ctx.beginPath();
+	ctx.arc(cx, cy, r, 0, TAU);
+	ctx.stroke();
+
+	// Spokes: faint to the idle tools, bright to the ones being called.
+	for (let i = 0; i < tools; i++) {
+		const [x, y] = at(i, r);
+		const on = active.has(i);
+		ctx.globalAlpha = on ? 0.9 : 0.35;
+		ctx.strokeStyle = on ? (palette.nodes[i % 4] as string) : palette.link;
+		ctx.lineWidth = on ? height * 0.008 : 1.5;
+		ctx.setLineDash(on ? [] : [4, 6]);
+		ctx.beginPath();
+		ctx.moveTo(cx, cy);
+		ctx.lineTo(x, y);
+		ctx.stroke();
+	}
+	ctx.setLineDash([]);
+
+	// The loop: most of a circle round the model, ending in an arrowhead.
+	const loop = r * 0.5;
+	const start = -TAU / 4 + 0.35;
+	const end = start + TAU * 0.86;
+	ctx.globalAlpha = 1;
+	ctx.strokeStyle = palette.pulse;
+	ctx.lineWidth = height * 0.018;
+	ctx.beginPath();
+	ctx.arc(cx, cy, loop, start, end);
+	ctx.stroke();
+	const tip: Point = [cx + loop * Math.cos(end), cy + loop * Math.sin(end)];
+	const ahead = end + Math.PI / 2;
+	const head = height * 0.05;
+	ctx.fillStyle = palette.pulse;
+	ctx.beginPath();
+	ctx.moveTo(tip[0] + head * Math.cos(ahead), tip[1] + head * Math.sin(ahead));
+	ctx.lineTo(
+		tip[0] + head * 0.75 * Math.cos(end),
+		tip[1] + head * 0.75 * Math.sin(end),
+	);
+	ctx.lineTo(
+		tip[0] - head * 0.75 * Math.cos(end),
+		tip[1] - head * 0.75 * Math.sin(end),
+	);
+	ctx.closePath();
+	ctx.fill();
+
+	// The tools: rings when idle, filled when called.
+	for (let i = 0; i < tools; i++) {
+		const [x, y] = at(i, r);
+		const colour = palette.nodes[i % 4] as string;
+		ctx.fillStyle = palette.background;
+		ctx.beginPath();
+		ctx.arc(x, y, height * 0.045, 0, TAU);
+		ctx.fill();
+		if (active.has(i)) {
+			ctx.fillStyle = colour;
+			ctx.fill();
+		} else {
+			ctx.strokeStyle = colour;
+			ctx.globalAlpha = 0.7;
+			ctx.lineWidth = 2;
+			ctx.stroke();
+			ctx.globalAlpha = 1;
+		}
+	}
+
+	// The model.
+	ctx.fillStyle = palette.nodes[0] as string;
+	ctx.beginPath();
+	ctx.arc(cx, cy, height * 0.075, 0, TAU);
+	ctx.fill();
+	ctx.fillStyle = palette.background;
+	ctx.beginPath();
+	ctx.arc(cx, cy, height * 0.03, 0, TAU);
+	ctx.fill();
+}
+
+/**
+ * A forest plot, as an eval's results read: each version's score with its confidence
+ * interval against the baseline's, the last clearly better and drawn in the accent colour.
+ */
+export function drawIntervalsScene(
+	ctx: CanvasRenderingContext2D,
+	size: SceneSize,
+) {
+	const palette = palettes[currentMode()];
+	const { width, height } = size;
+	// Score, then the half-width of its interval, both 0 to 1.
+	const rows: [number, number][] = [
+		[0.42, 0.1],
+		[0.5, 0.13],
+		[0.47, 0.07],
+		[0.61, 0.09],
+		[0.78, 0.07],
+	];
+	const baseline = 0.45;
+	const left = width * 0.17;
+	const right = width * 0.83;
+	const top = height * 0.2;
+	const bottom = height * 0.78;
+	const x = (v: number) => left + v * (right - left);
+	const y = (i: number) => top + (i / (rows.length - 1)) * (bottom - top);
+	const cap = height * 0.04;
+
+	ctx.fillStyle = palette.background;
+	ctx.fillRect(0, 0, width, height);
+	ctx.lineCap = "round";
+
+	// The axis and its ticks.
+	const axis = bottom + height * 0.1;
+	ctx.strokeStyle = palette.link;
+	ctx.globalAlpha = 0.6;
+	ctx.lineWidth = 1.5;
+	ctx.beginPath();
+	ctx.moveTo(left, axis);
+	ctx.lineTo(right, axis);
+	for (let t = 0; t <= 10; t++) {
+		const tx = x(t / 10);
+		ctx.moveTo(tx, axis);
+		ctx.lineTo(tx, axis + (t % 5 === 0 ? 10 : 5));
+	}
+	ctx.stroke();
+
+	// The baseline's score, dashed, top to bottom.
+	ctx.globalAlpha = 0.7;
+	ctx.setLineDash([6, 7]);
+	ctx.beginPath();
+	ctx.moveTo(x(baseline), top - height * 0.1);
+	ctx.lineTo(x(baseline), axis);
+	ctx.stroke();
+	ctx.setLineDash([]);
+	ctx.globalAlpha = 1;
+
+	rows.forEach(([score, half], i) => {
+		const last = i === rows.length - 1;
+		const colour = last ? palette.pulse : (palette.nodes[i % 4] as string);
+		const ry = y(i);
+		ctx.strokeStyle = colour;
+		ctx.lineWidth = height * (last ? 0.014 : 0.01);
+		ctx.beginPath();
+		ctx.moveTo(x(score - half), ry);
+		ctx.lineTo(x(score + half), ry);
+		for (const end of [score - half, score + half]) {
+			ctx.moveTo(x(end), ry - cap / 2);
+			ctx.lineTo(x(end), ry + cap / 2);
+		}
+		ctx.stroke();
+		ctx.fillStyle = colour;
+		ctx.beginPath();
+		ctx.arc(x(score), ry, height * (last ? 0.03 : 0.022), 0, TAU);
+		ctx.fill();
+	});
+}
+
+/** The colours the glyph scenes use, for scenes drawn in HTML instead of on a canvas. */
+export function glyphColours() {
+	const palette = palettes[currentMode()];
+	return {
+		background: palette.background,
+		from: palette.nodes[0] as string,
+		to: palette.pulse,
+	};
+}

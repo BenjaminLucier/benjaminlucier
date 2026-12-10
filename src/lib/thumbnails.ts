@@ -1,5 +1,7 @@
 // Imported by scripts/*.ts under plain Node: only `import type` from the app, since
 // those are erased and nothing here may need Vite (the `~` alias, CSS, JSX).
+
+import type { FormulaSceneOptions } from "~/components/thumbnails/Formula";
 import type {
 	GenerativeSceneOptions,
 	GlyphSceneOptions,
@@ -17,6 +19,9 @@ export type SceneOptionsMap = {
 	epicycle: Record<string, never>;
 	compass: Record<string, never>;
 	mapleLeaf: Record<string, never>;
+	formula: FormulaSceneOptions;
+	agent: Record<string, never>;
+	intervals: Record<string, never>;
 };
 export type SceneName = keyof SceneOptionsMap;
 

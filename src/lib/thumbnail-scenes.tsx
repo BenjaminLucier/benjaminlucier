@@ -1,11 +1,14 @@
 import type { JSX } from "@solidjs/web";
+import Formula from "~/components/thumbnails/Formula";
 import StillCanvas from "~/components/thumbnails/StillCanvas";
 import {
+	drawAgentScene,
 	drawCircumpunct,
 	drawCompassScene,
 	drawEpicycleScene,
 	drawGenerativeScene,
 	drawGlyph,
+	drawIntervalsScene,
 	drawMapleLeaf,
 	drawMapScene,
 } from "~/lib/generative-art";
@@ -59,4 +62,9 @@ export const scenes: { [Name in SceneName]: Scene<Name> } = {
 	epicycle: still((ctx, size) => drawEpicycleScene(ctx, size)),
 	compass: still((ctx, size) => drawCompassScene(ctx, size)),
 	mapleLeaf: still((ctx, size) => drawMapleLeaf(ctx, size)),
+	formula: (options, { onReady }) => (
+		<Formula {...SIZE} tex={options.tex} onReady={onReady} />
+	),
+	agent: still((ctx, size) => drawAgentScene(ctx, size)),
+	intervals: still((ctx, size) => drawIntervalsScene(ctx, size)),
 };

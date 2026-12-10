@@ -6,7 +6,7 @@
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { site, social } from "../src/lib/site.ts";
-import { work } from "../src/lib/work.ts";
+import { work, workSections } from "../src/lib/work.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const url = (href: string) => new URL(href, site.url).toString();
@@ -43,15 +43,21 @@ const lines = [
 	`- [Home](${url("/")}): About Benjamin and his featured work`,
 	`- [Stack](${url("/stack")}): Technologies and tools he works with, grouped by area`,
 	`- [CV](${url("/cv")}): CV page; a PDF version is at [cv.pdf](${url("/cv.pdf")})`,
+	`- [Portfolio](${url("/portfolio")}): Everything below, with pictures`,
 	"",
-	"## Portfolio",
-	"",
-	// This site is already the subject of the file, so it isn't listed as a project.
-	...work
-		.filter((w) => url(w.href) !== url("/"))
-		.map((w) => `- [${w.title}](${url(w.href)}): ${w.summary}`),
-	`- [Portfolio](${url("/portfolio")}): All of the above, with pictures`,
-	"",
+	// One section per portfolio section. This site is already the subject of the file, so
+	// it isn't listed.
+	...workSections.flatMap((section) => {
+		const ids = new Set(section.groups.map((g) => g.id));
+		return [
+			`## ${section.title}`,
+			"",
+			...work
+				.filter((w) => ids.has(w.group) && url(w.href) !== url("/"))
+				.map((w) => `- [${w.title}](${url(w.href)}): ${w.summary}`),
+			"",
+		];
+	}),
 	"## Elsewhere",
 	"",
 	...social.map(

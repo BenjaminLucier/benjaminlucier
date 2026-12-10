@@ -59,7 +59,7 @@ const linkIcons: {
 	},
 ];
 
-export default function WorkCard(props: { work: Work }) {
+export default function WorkCard(props: { work: Work; level?: 2 | 3 | 4 }) {
 	const links = () => linkIcons.filter((l) => props.work.links[l.key]);
 	return (
 		<Card
@@ -89,6 +89,7 @@ export default function WorkCard(props: { work: Work }) {
 					}}
 				</For>
 			}
+			level={props.level}
 			title={props.work.title}
 			summary={props.work.summary}
 		/>
