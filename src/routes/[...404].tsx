@@ -6,11 +6,11 @@ import PageTitle from "~/components/PageTitle";
 export default function NotFound() {
 	return (
 		<section class="mx-auto max-w-column py-10 text-center">
-			<PageTitle title="Page not found" />
+			<PageTitle title="Page Not Found" />
 			<Meta name="robots" content="noindex" />
 			<p class="meta font-semibold uppercase tracking-widest">404</p>
 			<h1 class="mt-3 font-sans text-4xl font-bold tracking-tight text-ink">
-				Page not found
+				Page Not Found
 			</h1>
 			<p class="mt-4 text-muted">
 				The page you're looking for doesn't exist or has moved.

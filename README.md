@@ -28,9 +28,9 @@ means agentic functionality and machine learning in production.
 - [**travel.nexus**](https://travel.nexus): a map-first trip planner
   with shareable trips and places curated from the whole OpenStreetMap planet.
 
-## Open source
+## Open Source
 
-### Rust machine learning
+### Rust Machine Learning
 
 - [**predict**](https://predict.rs): supervised and unsupervised machine learning. `cargo add predict`
 - [**recommend**](https://github.com/BenjaminLucier/recommend): recommender systems. `cargo add recommend`
@@ -38,7 +38,7 @@ means agentic functionality and machine learning in production.
 - [**evaluate**](https://github.com/BenjaminLucier/evaluate): evals for LLM apps and agents. `cargo add evaluate`
 - [**intellect**](https://github.com/BenjaminLucier/intellect): a minimal agent framework. `cargo add intellect`
 
-### SDKs and wrappers
+### SDKs and Wrappers
 
 - [**cf-rs**](https://github.com/BenjaminLucier/cf-rs): async Rust clients for
   Cloudflare's media APIs, published as `cf-images` and `cf-stream`.
@@ -49,7 +49,7 @@ means agentic functionality and machine learning in production.
   SolidJS 2 components for MapLibre GL JS, typed and faithful to its API.
   `pnpm add maplibre-solidjs`
 
-### Terminal apps
+### Terminal Apps
 
 - [**anzan**](https://github.com/BenjaminLucier/anzan): a terminal trainer for
   mental math. `brew install BenjaminLucier/tap/anzan`

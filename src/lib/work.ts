@@ -23,11 +23,11 @@ export const workSections: {
 }[] = [
 	{ title: "Products", groups: [{ id: "products" }] },
 	{
-		title: "Open source",
+		title: "Open Source",
 		groups: [
-			{ id: "ml", title: "Rust machine learning" },
-			{ id: "sdks", title: "SDKs and wrappers" },
-			{ id: "terminal", title: "Terminal apps" },
+			{ id: "ml", title: "Rust Machine Learning" },
+			{ id: "sdks", title: "SDKs and Wrappers" },
+			{ id: "terminal", title: "Terminal Apps" },
 			{ id: "other", title: "Other" },
 		],
 	},

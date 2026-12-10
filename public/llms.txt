@@ -17,7 +17,7 @@ Benjamin Lucier builds applications end to end, from the database and backend to
 - [pxstudio](https://pxstud.io/): A pixel art and animation editor for the browser or desktop that works offline and is scriptable in Lua.
 - [travel nexus](https://travel.nexus/): A map-first trip planner with shareable trips and places curated from the whole OpenStreetMap planet.
 
-## Open source
+## Open Source
 
 - [predict](https://predict.rs/): A batteries-included machine learning framework for Rust, with a consistent, scikit-learn-style API.
 - [recommend](https://github.com/BenjaminLucier/recommend): Recommender systems for Rust, from rows of users and items to recommendations: ItemKNN, EASE, ALS and more.

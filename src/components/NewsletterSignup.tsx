@@ -9,7 +9,7 @@ export default function NewsletterSignup(props: { class?: string }) {
 		>
 			<div>
 				<h2 id="newsletter-heading" class="text-lg font-bold text-ink">
-					Get new work and writing by email
+					Get New Work and Writing by Email
 				</h2>
 				<p class="mt-1 text-base text-muted">
 					Free on Substack. No spam, unsubscribe anytime.
