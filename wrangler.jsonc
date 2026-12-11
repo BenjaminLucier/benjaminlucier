@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "benjaminlucier-com",
+	"name": "benjaminlucier-site",
 	"compatibility_date": "2026-10-01",
 	// Every page is prerendered into dist/client and served straight from the assets,
 	// with 404.html for misses. The Worker only runs for /api/* (the chatbot).
