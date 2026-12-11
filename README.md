@@ -64,6 +64,17 @@ means agentic functionality and machine learning in production.
   guide to how Canada works, legally and politically, with a short quiz on
   every page.
 
+## Homebrew
+
+My [tap](https://github.com/BenjaminLucier/homebrew-tap) has the terminal apps
+and the Incredible desktop app for macOS:
+
+```sh
+brew install BenjaminLucier/tap/anzan
+brew install BenjaminLucier/tap/gauntlet
+brew install --cask BenjaminLucier/tap/incredible
+```
+
 ---
 
 <sub>This repository is also the source of
