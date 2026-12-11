@@ -123,7 +123,7 @@
 #section("Open Source")[
   #entry(
     "predict",
-    link("https://predict.rs")[predict.rs],
+    link("https://benjaminlucier.github.io/predict/")[benjaminlucier.github.io/predict],
     "Author & Maintainer",
     "",
     [Open-source, batteries-included machine learning framework for Rust with a consistent, scikit-learn-style API.],

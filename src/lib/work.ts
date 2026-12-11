@@ -82,9 +82,9 @@ const entries: Work[] = [
 		summary:
 			"A batteries-included machine learning framework for Rust, with a consistent, scikit-learn-style API.",
 		date: "2026-11-18",
-		href: "https://predict.rs",
+		href: "https://benjaminlucier.github.io/predict/",
 		links: {
-			site: "https://predict.rs",
+			site: "https://benjaminlucier.github.io/predict/",
 			repo: "https://github.com/BenjaminLucier/predict",
 			crate: "https://crates.io/crates/predict",
 		},

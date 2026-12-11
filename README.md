@@ -32,7 +32,7 @@ means agentic functionality and machine learning in production.
 
 ### Rust Machine Learning
 
-- [**predict**](https://predict.rs): supervised and unsupervised machine learning. `cargo add predict`
+- [**predict**](https://benjaminlucier.github.io/predict/): supervised and unsupervised machine learning. `cargo add predict`
 - [**recommend**](https://github.com/BenjaminLucier/recommend): recommender systems. `cargo add recommend`
 - [**reinforcement**](https://github.com/BenjaminLucier/reinforcement): reinforcement learning. `cargo add reinforcement`
 - [**evaluate**](https://github.com/BenjaminLucier/evaluate): evals for LLM apps and agents. `cargo add evaluate`

@@ -19,7 +19,7 @@ Benjamin Lucier builds applications end to end, from the database and backend to
 
 ## Open Source
 
-- [predict](https://predict.rs/): A batteries-included machine learning framework for Rust, with a consistent, scikit-learn-style API.
+- [predict](https://benjaminlucier.github.io/predict/): A batteries-included machine learning framework for Rust, with a consistent, scikit-learn-style API.
 - [recommend](https://github.com/BenjaminLucier/recommend): Recommender systems for Rust, from rows of users and items to recommendations: ItemKNN, EASE, ALS and more.
 - [reinforcement](https://github.com/BenjaminLucier/reinforcement): Traditional reinforcement learning for Rust, with no neural networks: SARSA, Q-learning, Monte Carlo and more.
 - [evaluate](https://github.com/BenjaminLucier/evaluate): An evaluation harness for LLM applications and agents in Rust: your own types, any provider, and scores with confidence intervals.
