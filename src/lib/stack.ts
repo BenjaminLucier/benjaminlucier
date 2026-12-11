@@ -70,7 +70,7 @@ export const categories: Category[] = [
 			},
 			{
 				label: "Platforms",
-				items: ["Fly.io", "Cloudflare (Workers, R2)", "Neon"],
+				items: ["Fly.io", "Cloudflare (Workers, R2)", "Neon", "PlanetScale"],
 			},
 		],
 	},

@@ -237,7 +237,7 @@
   )
   #skill(
     "Infrastructure & DevOps",
-    [AWS (EC2, S3, ECS, RDS, VPC, Route53 & IAM), Terraform, Docker, Neon, Fly.io, Cloudflare (Workers, R2), Vercel, GitHub Actions CI/CD, Infisical, Doppler],
+    [AWS (EC2, S3, ECS, RDS, VPC, Route53 & IAM), Terraform, Docker, Neon, PlanetScale, Fly.io, Cloudflare (Workers, R2), Vercel, GitHub Actions CI/CD, Infisical, Doppler],
   )
   #skill("Other", [Stripe, WorkOS, PostGIS, pgvector, Redis, Mixpanel, Airtable, Segment, Hasura, MapLibre])
 ]
