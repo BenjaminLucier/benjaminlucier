@@ -1,3 +1,6 @@
+# Updates are run by hand (`just update`), not Dependabot. A release has to be a week old (in
+# minutes) before pnpm installs it, so a hijacked one is usually caught and pulled first.
+minimumReleaseAge: 10080
 allowBuilds:
   esbuild: true
   workerd: true
