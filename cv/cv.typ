@@ -173,6 +173,13 @@
     [Rust TUI with 128 practice problems tested on save, published on #link("https://crates.io/crates/gauntlet")[crates.io] and Homebrew.],
   )
   #entry(
+    "pizza",
+    link("https://github.com/BenjaminLucier/pizza")[github.com/BenjaminLucier/pizza],
+    "Author & Maintainer",
+    "",
+    [Rust CLI to order pizza from the terminal: store search, menu, an interactive cart, pricing and payment, published on #link("https://crates.io/crates/pizza")[crates.io] and Homebrew.],
+  )
+  #entry(
     "sophistry",
     link("https://sophistry.dev")[sophistry.dev],
     "Author & Maintainer",

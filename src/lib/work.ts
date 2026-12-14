@@ -251,6 +251,20 @@ const entries: Work[] = [
 		thumbnail: { scene: "glyph", options: { text: "128" } },
 	},
 	{
+		slug: "pizza",
+		title: "pizza",
+		group: "terminal",
+		summary:
+			"Order pizza from your terminal: find a store, build and price an order in an interactive cart, pay and follow it to your door.",
+		date: "2026-12-13",
+		href: "https://github.com/BenjaminLucier/pizza",
+		links: {
+			repo: "https://github.com/BenjaminLucier/pizza",
+			crate: "https://crates.io/crates/pizza",
+		},
+		thumbnail: { scene: "glyph", options: { text: "🍕" } },
+	},
+	{
 		slug: "maplibre-solidjs",
 		title: "maplibre-solidjs",
 		group: "sdks",

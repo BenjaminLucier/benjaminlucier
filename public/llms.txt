@@ -30,6 +30,7 @@ Benjamin Lucier builds applications end to end, from the database and backend to
 - [maplibre-solidjs](https://benjaminlucier.github.io/maplibre-solidjs/): SolidJS 2 components for MapLibre GL JS, typed and faithful to its API: every option, event, source, layer and control.
 - [anzan](https://github.com/BenjaminLucier/anzan): A terminal trainer for mental math in Rust: timed drills, a stats dashboard and modes that find your weak spots.
 - [gauntlet](https://github.com/BenjaminLucier/gauntlet): 128 Rust practice problems in a terminal trainer that tests your code on save and times you against reference solutions.
+- [pizza](https://github.com/BenjaminLucier/pizza): Order pizza from your terminal: find a store, build and price an order in an interactive cart, pay and follow it to your door.
 - [sophistry](https://sophistry.dev/): Manim-inspired, live maths animations and charts for the web, in TypeScript with SolidJS and React bindings.
 - [true north explained](https://truenorthexplained.ca/): A plain-language guide to how Canada works, legally and politically, with a short quiz at the end of every page.
 - [pathfinding](https://benjaminlucier.com/pathfinding): A visualizer that races A*, Dijkstra, BFS and DFS on the same maze, drawn both as a grid and as a graph.

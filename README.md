@@ -54,6 +54,8 @@ means agentic functionality and machine learning in production.
   mental math. `brew install BenjaminLucier/tap/anzan`
 - [**gauntlet**](https://github.com/BenjaminLucier/gauntlet): a terminal trainer
   for Rust. `brew install BenjaminLucier/tap/gauntlet`
+- [**pizza**](https://github.com/BenjaminLucier/pizza): order pizza from your
+  terminal. `brew install BenjaminLucier/tap/pizza`
 
 ### Other
 
@@ -72,6 +74,7 @@ and the Incredible desktop app for macOS:
 ```sh
 brew install BenjaminLucier/tap/anzan
 brew install BenjaminLucier/tap/gauntlet
+brew install BenjaminLucier/tap/pizza
 brew install --cask BenjaminLucier/tap/incredible
 ```
 

@@ -45,6 +45,7 @@ keep it terse and don't repeat those other sources.
 - sophistry: scenes are live, not video; scrub them or drive them by slider or scroll.
 - stadiamaps: travel nexus needed a Rust client for its place search, so he wrote and published one.
 - gauntlet: keeps his hand-written Rust sharp in the age of AI; also interview prep.
+- pizza: a CLI to order pizza from the terminal, Domino's in the US and Canada first and built for more chains. A fun one: it covers the whole trip from store search and menu to a priced cart, payment and tracking.
 - true north explained: he wanted to learn how Canada works, had Claude build a cited resource, and shared it.
 - In the works, no further details yet: a chess openings practice tool, and an educational platform built on sophistry.
 - This chatbot: a Cloudflare Worker, Turnstile and an open model on Workers AI.
