@@ -18,10 +18,10 @@ Fullstack ML Engineer · Rust, Python, TypeScript
 
 _Profile → About → edit (pencil)._
 
-About (861/2600):
+About (829/2600):
 
 ```text
-Building the foundations of machine learning and agentic engineering in Rust: open-source primitives for models, tools, evaluation and orchestration that I think the future of software runs on. You can see what they are at benjaminlucier.com.
+Building the foundations of machine learning and agentic engineering in Rust: open-source primitives for traditional ML, agents, evaluations and version control. You can see what they are at benjaminlucier.com.
 
 I also build products end to end, from database and backend to frontend and infrastructure. At The Suite I put ML recommendation systems into production with up to 36% engagement lift over baseline, owned API and billing infrastructure behind more than $10M ARR, and helped scale the engineering team 5x.
 

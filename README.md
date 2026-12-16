@@ -1,10 +1,9 @@
 # Benjamin Lucier
 
 Building the foundations of machine learning and
-agentic engineering in Rust: open-source primitives for models, tools,
-evaluation and orchestration that I think the future of software runs on.
-I also build products end to end, from database and backend to frontend and
-infrastructure.
+agentic engineering in Rust: open-source primitives for traditional ML, agents,
+evaluations and version control. I also build products end to end, from
+database and backend to frontend and infrastructure.
 
 <p>
 <img alt="Rust" src="https://img.shields.io/badge/Rust-B7410E?style=flat-square&logo=rust&logoColor=white">
