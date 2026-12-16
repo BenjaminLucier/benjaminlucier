@@ -13,7 +13,7 @@ Benjamin Lucier builds applications end to end, from the database and backend to
 
 ## Products
 
-- [incredible](https://useincredible.com/): A personal everything app: notes, typed tables, goals, fitness, flashcards and AI chat in one workspace.
+- [incredible](https://incredible.tech/): A personal everything app: notes, typed tables, goals, fitness, flashcards and AI chat in one workspace.
 - [pxstudio](https://pxstud.io/): A pixel art and animation editor for the browser or desktop that works offline and is scriptable in Lua.
 - [travel nexus](https://travel.nexus/): A map-first trip planner with shareable trips and places curated from the whole OpenStreetMap planet.
 

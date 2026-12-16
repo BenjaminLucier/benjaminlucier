@@ -18,12 +18,12 @@ Fullstack ML Engineer · Rust, Python, TypeScript
 
 _Profile → About → edit (pencil)._
 
-About (935/2600):
+About (889/2600):
 
 ```text
-I'm a founder and fullstack ML engineer who loves taking products from zero to one. I'm currently spending my time developing products with my own custom agent harness. You can see what they are at benjaminlucier.com.
+I'm a founder and ML engineer building the foundations of machine learning and agentic workflows in Rust: open-source primitives for models, tools, evaluation and orchestration that I think the future of software runs on. You can see what they are at benjaminlucier.com.
 
-I architect and build entire applications end to end, from the database and backend to the frontend, cloud infrastructure and CI/CD, mostly in Rust, Python, TypeScript and SQL. At The Suite I put ML recommendation systems into production that lifted engagement by up to 36% over baseline, owned the core API and billing infrastructure behind more than $10M ARR, and helped scale the engineering team 5x.
+I also build products end to end, from database and backend to frontend and infrastructure. At The Suite I put ML recommendation systems into production with up to 36% engagement lift over baseline, owned API and billing infrastructure behind more than $10M ARR, and helped scale the engineering team 5x.
 
 I love an adventure: I've travelled to ~30 countries, circumnavigated Vancouver Island on a sailboat, ridden my motorcycle from coast to coast, splitboarded up and down mountains in the Rockies, Alps and BC Coastal Ranges. When I am not writing code or planning my next adventure, I like to play chess and read.
 ```

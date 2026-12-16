@@ -58,8 +58,8 @@ const entries: Work[] = [
 		summary:
 			"A personal everything app: notes, typed tables, goals, fitness, flashcards and AI chat in one workspace.",
 		date: "2026-10-13",
-		href: "https://useincredible.com",
-		links: { site: "https://useincredible.com" },
+		href: "https://incredible.tech",
+		links: { site: "https://incredible.tech" },
 		featured: true,
 		thumbnail: { scene: "generative", options: { style: "flow" } },
 	},

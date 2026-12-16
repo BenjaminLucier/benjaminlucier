@@ -199,7 +199,7 @@
 
 #section("Products")[
   #entry(
-    link("https://useincredible.com")[useincredible.com],
+    link("https://incredible.tech")[incredible.tech],
     "",
     "Founder & Lead Engineer",
     "",

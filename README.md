@@ -1,9 +1,10 @@
 # Benjamin Lucier
 
-Founder and fullstack ML engineer who loves taking products from zero to
-one. I architect and build entire applications end to end, from the database
-and backend to the frontend, cloud infrastructure and CI/CD, and lately that
-means agentic functionality and machine learning in production.
+Founder and ML engineer building the foundations of machine learning and
+agentic workflows in Rust: open-source primitives for models, tools,
+evaluation and orchestration that I think the future of software runs on.
+I also build products end to end, from database and backend to frontend and
+infrastructure.
 
 <p>
 <img alt="Rust" src="https://img.shields.io/badge/Rust-B7410E?style=flat-square&logo=rust&logoColor=white">
@@ -18,27 +19,36 @@ means agentic functionality and machine learning in production.
 [Substack](https://benjaminlucier.substack.com) ·
 [YouTube](https://www.youtube.com/@benjaminlucier)
 
-## Products
-
-- [**useincredible.com**](https://useincredible.com): a personal everything
-  app. Notes, typed tables, goals, fitness, flashcards and AI chat in one
-  workspace.
-- [**pxstud.io**](https://pxstud.io): a pixel art and animation editor
-  for the browser or desktop that works offline and is scriptable in Lua.
-- [**travel.nexus**](https://travel.nexus): a map-first trip planner
-  with shareable trips and places curated from the whole OpenStreetMap planet.
-
-## Open Source
-
-### Rust Machine Learning
+## Rust Machine Learning
 
 - [**predict**](https://benjaminlucier.github.io/predict/): supervised and unsupervised machine learning. `cargo add predict`
 - [**recommend**](https://github.com/BenjaminLucier/recommend): recommender systems. `cargo add recommend`
 - [**reinforcement**](https://github.com/BenjaminLucier/reinforcement): reinforcement learning. `cargo add reinforcement`
 - [**evaluate**](https://github.com/BenjaminLucier/evaluate): evals for LLM apps and agents. `cargo add evaluate`
 - [**intellect**](https://github.com/BenjaminLucier/intellect): a minimal agent framework. `cargo add intellect`
+- [**choreograph**](https://github.com/BenjaminLucier/choreograph): typed, in-process async workflow orchestration on tokio. `cargo add choreograph`
+- [**incognito**](https://github.com/BenjaminLucier/incognito): detect and redact personal data in free text, as a Rust library and CLI. `cargo add incognito`
+- [**vcs**](https://github.com/BenjaminLucier/vcs): a local, content-addressable version control system for the agent era. `cargo add vcs`
 
-### SDKs and Wrappers
+## Products
+
+- [**incredible.tech**](https://incredible.tech): a personal everything
+  app. Notes, typed tables, goals, fitness, flashcards and AI chat in one
+  workspace.
+- [**pxstud.io**](https://pxstud.io): a pixel art and animation editor
+  for the browser or desktop that works offline and is scriptable in Lua.
+- [**travel.nexus**](https://travel.nexus): a map-first trip planner
+  with shareable trips and places curated from the whole OpenStreetMap planet.
+- [**sophia.university**](https://sophia.university): an online university
+  for STEM and beyond, from the last year of high school to a finished degree.
+  - [**sophistry**](https://sophistry.dev): Manim-inspired, live maths
+    animations and charts for the web, in TypeScript with SolidJS and React
+    bindings.
+- [**truenorthexplained.ca**](https://truenorthexplained.ca): a plain-language
+  guide to how Canada works, legally and politically, with a short quiz on
+  every page.
+
+## SDKs and Wrappers
 
 - [**cf-rs**](https://github.com/BenjaminLucier/cf-rs): async Rust clients for
   Cloudflare's media APIs, published as `cf-images` and `cf-stream`.
@@ -48,7 +58,7 @@ means agentic functionality and machine learning in production.
   SolidJS 2 components for MapLibre GL JS, typed and faithful to its API.
   `pnpm add maplibre-solidjs`
 
-### Terminal Apps
+## Terminal Apps
 
 - [**anzan**](https://github.com/BenjaminLucier/anzan): a terminal trainer for
   mental math. `brew install BenjaminLucier/tap/anzan`
@@ -56,15 +66,6 @@ means agentic functionality and machine learning in production.
   for Rust. `brew install BenjaminLucier/tap/gauntlet`
 - [**pizza**](https://github.com/BenjaminLucier/pizza): order pizza from your
   terminal. `brew install BenjaminLucier/tap/pizza`
-
-### Other
-
-- [**sophistry**](https://sophistry.dev): Manim-inspired, live maths
-  animations and charts for the web, in TypeScript with SolidJS and React
-  bindings.
-- [**truenorthexplained.ca**](https://truenorthexplained.ca): a plain-language
-  guide to how Canada works, legally and politically, with a short quiz on
-  every page.
 
 ## Homebrew
 
