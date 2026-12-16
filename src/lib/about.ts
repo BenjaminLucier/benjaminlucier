@@ -23,7 +23,7 @@ export const plain = (paragraph: Span[]) =>
  */
 export const about: Span[][] = [
 	[
-		"I'm a founder and ML engineer building the foundations of machine learning and agentic workflows in Rust: open-source primitives for models, tools, evaluation and orchestration that I think the future of software runs on. ",
+		"I'm a founder and ML engineer building the foundations of machine learning and agentic engineering in Rust: open-source primitives for models, tools, evaluation and orchestration that I think the future of software runs on. ",
 		{
 			text: "Check them out in my portfolio section",
 			href: "/portfolio",

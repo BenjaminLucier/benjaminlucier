@@ -1,7 +1,7 @@
 # Benjamin Lucier
 
 Founder and ML engineer building the foundations of machine learning and
-agentic workflows in Rust: open-source primitives for models, tools,
+agentic engineering in Rust: open-source primitives for models, tools,
 evaluation and orchestration that I think the future of software runs on.
 I also build products end to end, from database and backend to frontend and
 infrastructure.
