@@ -22,8 +22,8 @@ infrastructure.
 ## Rust Machine Learning
 
 - [**predict**](https://benjaminlucier.github.io/predict/): supervised and unsupervised machine learning. `cargo add predict`
-- [**recommend**](https://github.com/BenjaminLucier/recommend): recommender systems. `cargo add recommend`
 - [**reinforcement**](https://github.com/BenjaminLucier/reinforcement): reinforcement learning. `cargo add reinforcement`
+- [**recommend**](https://github.com/BenjaminLucier/recommend): recommender systems. `cargo add recommend`
 - [**evaluate**](https://github.com/BenjaminLucier/evaluate): evals for LLM apps and agents. `cargo add evaluate`
 - [**intellect**](https://github.com/BenjaminLucier/intellect): a minimal agent framework. `cargo add intellect`
 - [**choreograph**](https://github.com/BenjaminLucier/choreograph): typed, in-process async workflow orchestration on tokio. `cargo add choreograph`
