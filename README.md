@@ -32,18 +32,20 @@ infrastructure.
 
 ## Products
 
-- [**incredible.tech**](https://incredible.tech): a personal everything
-  app. Notes, typed tables, goals, fitness, flashcards and AI chat in one
-  workspace.
-- [**pxstud.io**](https://pxstud.io): a pixel art and animation editor
-  for the browser or desktop that works offline and is scriptable in Lua.
-- [**travel.nexus**](https://travel.nexus): a map-first trip planner
-  with shareable trips and places curated from the whole OpenStreetMap planet.
 - [**sophia.university**](https://sophia.university): an online university
   for STEM and beyond, from the last year of high school to a finished degree.
   - [**sophistry**](https://sophistry.dev): Manim-inspired, live maths
     animations and charts for the web, in TypeScript with SolidJS and React
     bindings.
+- [**incredible.tech**](https://incredible.tech): a personal everything
+  app. Notes, typed tables, goals, fitness, flashcards and AI chat in one
+  workspace.
+- [**practicechess.io**](https://practicechess.io): practise chess openings
+  with spaced repetition on a Stockfish-powered board.
+- [**travel.nexus**](https://travel.nexus): a map-first trip planner
+  with shareable trips and places curated from the whole OpenStreetMap planet.
+- [**pxstud.io**](https://pxstud.io): a pixel art and animation editor
+  for the browser or desktop that works offline and is scriptable in Lua.
 - [**truenorthexplained.ca**](https://truenorthexplained.ca): a plain-language
   guide to how Canada works, legally and politically, with a short quiz on
   every page.
@@ -60,12 +62,12 @@ infrastructure.
 
 ## Terminal Apps
 
+- [**pizza**](https://github.com/BenjaminLucier/pizza): order pizza from your
+  terminal. `brew install BenjaminLucier/tap/pizza`
 - [**anzan**](https://github.com/BenjaminLucier/anzan): a terminal trainer for
   mental math. `brew install BenjaminLucier/tap/anzan`
 - [**gauntlet**](https://github.com/BenjaminLucier/gauntlet): a terminal trainer
   for Rust. `brew install BenjaminLucier/tap/gauntlet`
-- [**pizza**](https://github.com/BenjaminLucier/pizza): order pizza from your
-  terminal. `brew install BenjaminLucier/tap/pizza`
 
 ## Homebrew
 
