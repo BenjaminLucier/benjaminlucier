@@ -34,9 +34,7 @@ infrastructure.
 
 - [**sophia.university**](https://sophia.university): an online university
   for STEM and beyond, from the last year of high school to a finished degree.
-  - [**sophistry**](https://sophistry.dev): Manim-inspired, live maths
-    animations and charts for the web, in TypeScript with SolidJS and React
-    bindings.
+  - [**Open Source: sophistry.dev**](https://sophistry.dev): Manim-inspired live maths animations and charts for the web; powers the animations on Sophia.
 - [**incredible.tech**](https://incredible.tech): a personal everything
   app. Notes, typed tables, goals, fitness, flashcards and AI chat in one
   workspace.
