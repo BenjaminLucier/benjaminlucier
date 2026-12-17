@@ -18,7 +18,7 @@ database and backend to frontend and infrastructure.
 [Substack](https://benjaminlucier.substack.com) ·
 [YouTube](https://www.youtube.com/@benjaminlucier)
 
-## Rust Machine Learning
+## Rust ML & Agents Open Source
 
 - [**predict**](https://benjaminlucier.github.io/predict/): supervised and unsupervised machine learning. `cargo add predict`
 - [**reinforcement**](https://github.com/BenjaminLucier/reinforcement): reinforcement learning. `cargo add reinforcement`
@@ -31,9 +31,9 @@ database and backend to frontend and infrastructure.
 
 ## Products
 
-- [**sophia.university**](https://sophia.university): an online university
-  for STEM and beyond, from the last year of high school to a finished degree.
-  - [**Open Source: sophistry.dev**](https://sophistry.dev): Manim-inspired animations and charts for the web; powers Sophia.
+- [**sophia.university**](https://sophia.university): a STEM e-learning
+  platform with interactive, Manim-style animations powered by
+  [sophistry.dev](https://sophistry.dev).
 - [**incredible.tech**](https://incredible.tech): a personal everything
   app. Notes, typed tables, goals, fitness, flashcards and AI chat in one
   workspace.
@@ -61,6 +61,8 @@ database and backend to frontend and infrastructure.
 
 - [**pizza**](https://github.com/BenjaminLucier/pizza): order pizza from your
   terminal. `brew install BenjaminLucier/tap/pizza`
+- [**pussy**](https://github.com/BenjaminLucier/pussy): a cautious cat, exact in
+  a pipe and safe on a terminal. `brew install BenjaminLucier/tap/pussy`
 - [**anzan**](https://github.com/BenjaminLucier/anzan): a terminal trainer for
   mental math. `brew install BenjaminLucier/tap/anzan`
 - [**gauntlet**](https://github.com/BenjaminLucier/gauntlet): a terminal trainer
@@ -75,6 +77,7 @@ and the Incredible desktop app for macOS:
 brew install BenjaminLucier/tap/anzan
 brew install BenjaminLucier/tap/gauntlet
 brew install BenjaminLucier/tap/pizza
+brew install BenjaminLucier/tap/pussy
 brew install --cask BenjaminLucier/tap/incredible
 ```
 
