@@ -31,7 +31,7 @@ database and backend to frontend and infrastructure.
 
 ## Products
 
-- [**sophia.university**](https://sophia.university): STEM e-learning with Manim-style animations from my [sophistry.dev](https://sophistry.dev).
+- [**sophia.university**](https://sophia.university): STEM e-learning with interactive, Manim-style animations from my library [sophistry.dev](https://sophistry.dev).
 - [**incredible.tech**](https://incredible.tech): a personal everything
   app. Notes, typed tables, goals, fitness, flashcards and AI chat in one
   workspace.
