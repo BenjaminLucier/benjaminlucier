@@ -70,14 +70,16 @@ database and backend to frontend and infrastructure.
 
 ## Homebrew
 
-My [tap](https://github.com/BenjaminLucier/homebrew-tap) has the terminal apps
-and the Incredible desktop app for macOS:
+My [tap](https://github.com/BenjaminLucier/homebrew-tap) has the terminal apps,
+the incognito and vcs commands, and the Incredible desktop app for macOS:
 
 ```sh
 brew install BenjaminLucier/tap/anzan
 brew install BenjaminLucier/tap/gauntlet
+brew install BenjaminLucier/tap/incognito
 brew install BenjaminLucier/tap/pizza
 brew install BenjaminLucier/tap/pussy
+brew install BenjaminLucier/tap/vcs
 brew install --cask BenjaminLucier/tap/incredible
 ```
 
