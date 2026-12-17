@@ -18,7 +18,7 @@ database and backend to frontend and infrastructure.
 [Substack](https://benjaminlucier.substack.com) ·
 [YouTube](https://www.youtube.com/@benjaminlucier)
 
-## Rust ML & Agents Open Source
+## Rust ML & Agents
 
 - [**predict**](https://benjaminlucier.github.io/predict/): supervised and unsupervised machine learning. `cargo add predict`
 - [**reinforcement**](https://github.com/BenjaminLucier/reinforcement): reinforcement learning. `cargo add reinforcement`
@@ -32,8 +32,8 @@ database and backend to frontend and infrastructure.
 ## Products
 
 - [**sophia.university**](https://sophia.university): a STEM e-learning
-  platform with interactive, Manim-style animations powered by
-  [sophistry.dev](https://sophistry.dev).
+  platform with interactive, Manim-style animations, powered by my own
+  animation library, [sophistry.dev](https://sophistry.dev).
 - [**incredible.tech**](https://incredible.tech): a personal everything
   app. Notes, typed tables, goals, fitness, flashcards and AI chat in one
   workspace.
