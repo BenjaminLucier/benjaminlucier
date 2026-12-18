@@ -25,7 +25,7 @@ database and backend to frontend and infrastructure.
 - [**recommend**](https://github.com/BenjaminLucier/recommend): recommender systems. `cargo add recommend`
 - [**evaluate**](https://github.com/BenjaminLucier/evaluate): evals for LLM apps and agents. `cargo add evaluate`
 - [**intellect**](https://github.com/BenjaminLucier/intellect): a minimal agent framework. `cargo add intellect`
-- [**choreograph**](https://github.com/BenjaminLucier/choreograph): typed, in-process async workflow orchestration on tokio. `cargo add choreograph`
+- [**choreograph**](https://github.com/BenjaminLucier/choreograph): an informal, headless Slack for agents, an MCP server where agents keep each other up to date. `cargo install choreograph`
 - [**incognito**](https://github.com/BenjaminLucier/incognito): detect and redact personal data in free text, as a Rust library and CLI. `cargo add incognito`
 - [**vcs**](https://github.com/BenjaminLucier/vcs): a local, content-addressable version control system for the agent era. `cargo add vcs`
 
