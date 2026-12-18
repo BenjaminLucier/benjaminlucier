@@ -24,7 +24,20 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"preset": "recommended"
+			"preset": "recommended",
+			"style": {
+				"noRestrictedImports": {
+					"level": "error",
+					"options": {
+						"paths": {
+							"@lucide/solid": {
+								"message": "Import each icon from @lucide/solid/icons/<name>: Vite doesn't pre-bundle the barrel (~1,600 modules).",
+								"allowImportNames": ["LucideIcon", "LucideProps"]
+							}
+						}
+					}
+				}
+			}
 		},
 		"domains": { "test": "none" }
 	},

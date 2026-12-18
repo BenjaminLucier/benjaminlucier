@@ -1,4 +1,4 @@
-import { Check } from "@lucide/solid";
+import Check from "@lucide/solid/icons/check";
 import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 
