@@ -32,9 +32,8 @@ and ship a handful of products.
 ## Products
 
 - [**sophia.university**](https://sophia.university): STEM e-learning with interactive, Manim-style animations from my library [sophistry.dev](https://sophistry.dev).
-- [**incredible.tech**](https://incredible.tech): productivity primitives
-  for you and the AI you already use, over MCP. Notes, projects, a schedule,
-  goals, habits, workouts, meals and flashcards.
+- [**incredible.tech**](https://incredible.tech): productivity primitives for
+  you and your AI, over MCP: notes, goals, habits, workouts, flashcards and more.
 - [**practicechess.io**](https://practicechess.io): practise chess openings
   with spaced repetition on a Stockfish-powered board.
 - [**travel.nexus**](https://travel.nexus): a map-first trip planner
