@@ -26,8 +26,8 @@ export const workSections: {
 		title: "Open Source",
 		groups: [
 			{ id: "ml", title: "Rust Machine Learning" },
-			{ id: "sdks", title: "SDKs and Wrappers" },
-			{ id: "terminal", title: "Terminal Apps" },
+			{ id: "sdks", title: "SDKs" },
+			{ id: "terminal", title: "Terminal" },
 			{ id: "other", title: "Other" },
 		],
 	},
@@ -137,20 +137,6 @@ const entries: Work[] = [
 		},
 	},
 	{
-		slug: "evaluate",
-		title: "evaluate",
-		group: "ml",
-		summary:
-			"An evaluation harness for LLM applications and agents in Rust: your own types, any provider, and scores with confidence intervals.",
-		date: "2026-12-10",
-		href: "https://github.com/BenjaminLucier/evaluate",
-		links: {
-			repo: "https://github.com/BenjaminLucier/evaluate",
-			crate: "https://crates.io/crates/evaluate",
-		},
-		thumbnail: { scene: "intervals" },
-	},
-	{
 		slug: "intellect",
 		title: "intellect",
 		group: "ml",
@@ -163,6 +149,20 @@ const entries: Work[] = [
 			crate: "https://crates.io/crates/intellect",
 		},
 		thumbnail: { scene: "agent" },
+	},
+	{
+		slug: "evaluate",
+		title: "evaluate",
+		group: "ml",
+		summary:
+			"An evaluation harness for LLM applications and agents in Rust: your own types, any provider, and scores with confidence intervals.",
+		date: "2026-12-10",
+		href: "https://github.com/BenjaminLucier/evaluate",
+		links: {
+			repo: "https://github.com/BenjaminLucier/evaluate",
+			crate: "https://crates.io/crates/evaluate",
+		},
+		thumbnail: { scene: "intervals" },
 	},
 	{
 		slug: "sophistry",
