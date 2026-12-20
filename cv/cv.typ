@@ -137,8 +137,8 @@
     [Sibling Rust crates on #link("https://crates.io/users/BenjaminLucier")[crates.io]: recommender systems, traditional reinforcement learning, LLM and agent evals with confidence intervals, and a minimal agent framework.],
   )
   #entry(
-    "cf-rs",
-    link("https://github.com/BenjaminLucier/cf-rs")[github.com/BenjaminLucier/cf-rs],
+    "cloudflare-rs",
+    link("https://github.com/BenjaminLucier/cloudflare-rs")[github.com/BenjaminLucier/cloudflare-rs],
     "Author & Maintainer",
     "",
     [Published `cf-images`, an async Rust client for Cloudflare Images, on #link("https://crates.io/crates/cf-images")[crates.io] with CI and automated releases.],

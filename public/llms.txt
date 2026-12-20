@@ -24,8 +24,8 @@ Benjamin Lucier builds applications end to end, from the database and backend to
 - [reinforcement](https://github.com/BenjaminLucier/reinforcement): Traditional reinforcement learning for Rust, with no neural networks: SARSA, Q-learning, Monte Carlo and more.
 - [intellect](https://github.com/BenjaminLucier/intellect): A minimal, pluggable skeleton for agentic applications in Rust: models, tools run in parallel, hooks, stores and MCP.
 - [evaluate](https://github.com/BenjaminLucier/evaluate): An evaluation harness for LLM applications and agents in Rust: your own types, any provider, and scores with confidence intervals.
-- [cf-images](https://github.com/BenjaminLucier/cf-rs/tree/main/crates/cf-images): An async Rust client for Cloudflare Images, published on crates.io as part of cf-rs.
-- [cf-stream](https://github.com/BenjaminLucier/cf-rs/tree/main/crates/cf-stream): An async Rust client for Cloudflare Stream, published on crates.io as part of cf-rs.
+- [cf-images](https://github.com/BenjaminLucier/cloudflare-rs/tree/main/crates/cf-images): An async Rust client for Cloudflare Images, published on crates.io as part of cloudflare-rs.
+- [cf-stream](https://github.com/BenjaminLucier/cloudflare-rs/tree/main/crates/cf-stream): An async Rust client for Cloudflare Stream, published on crates.io as part of cloudflare-rs.
 - [stadiamaps](https://github.com/BenjaminLucier/stadiamaps): An async Rust client for the Stadia Maps API, published on crates.io.
 - [maplibre-solidjs](https://benjaminlucier.github.io/maplibre-solidjs/): SolidJS 2 components for MapLibre GL JS, typed and faithful to its API: every option, event, source, layer and control.
 - [anzan](https://github.com/BenjaminLucier/anzan): A terminal trainer for mental math in Rust: timed drills, a stats dashboard and modes that find your weak spots.

@@ -185,11 +185,11 @@ const entries: Work[] = [
 		title: "cf-images",
 		group: "sdks",
 		summary:
-			"An async Rust client for Cloudflare Images, published on crates.io as part of cf-rs.",
+			"An async Rust client for Cloudflare Images, published on crates.io as part of cloudflare-rs.",
 		date: "2026-10-21",
-		href: "https://github.com/BenjaminLucier/cf-rs/tree/main/crates/cf-images",
+		href: "https://github.com/BenjaminLucier/cloudflare-rs/tree/main/crates/cf-images",
 		links: {
-			repo: "https://github.com/BenjaminLucier/cf-rs/tree/main/crates/cf-images",
+			repo: "https://github.com/BenjaminLucier/cloudflare-rs/tree/main/crates/cf-images",
 			crate: "https://crates.io/crates/cf-images",
 		},
 		thumbnail: { scene: "generative", options: { style: "voronoi" } },
@@ -199,11 +199,11 @@ const entries: Work[] = [
 		title: "cf-stream",
 		group: "sdks",
 		summary:
-			"An async Rust client for Cloudflare Stream, published on crates.io as part of cf-rs.",
+			"An async Rust client for Cloudflare Stream, published on crates.io as part of cloudflare-rs.",
 		date: "2026-10-21",
-		href: "https://github.com/BenjaminLucier/cf-rs/tree/main/crates/cf-stream",
+		href: "https://github.com/BenjaminLucier/cloudflare-rs/tree/main/crates/cf-stream",
 		links: {
-			repo: "https://github.com/BenjaminLucier/cf-rs/tree/main/crates/cf-stream",
+			repo: "https://github.com/BenjaminLucier/cloudflare-rs/tree/main/crates/cf-stream",
 			crate: "https://crates.io/crates/cf-stream",
 		},
 		thumbnail: { scene: "generative", options: { style: "ridgelines" } },

@@ -46,7 +46,7 @@ and ship a handful of products.
 
 ## SDKs
 
-- [**cf-rs**](https://github.com/BenjaminLucier/cf-rs): async Rust clients for
+- [**cloudflare-rs**](https://github.com/BenjaminLucier/cloudflare-rs): async Rust clients for
   Cloudflare's media APIs, published as `cf-images` and `cf-stream`.
 - [**stadiamaps**](https://github.com/BenjaminLucier/stadiamaps): an async Rust
   client for the Stadia Maps API, published as `stadiamaps`.
