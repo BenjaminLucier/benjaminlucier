@@ -1,9 +1,8 @@
 # Benjamin Lucier
 
-Building the foundations of machine learning and
-agentic engineering in Rust: open-source primitives for traditional ML, agents,
-evaluations and version control. I also build products end to end, from
-database and backend to frontend and infrastructure.
+Building the foundations of machine learning and agentic engineering in Rust:
+open-source primitives for traditional ML, agents, and more. I also solo build
+and ship a handful of products.
 
 <p>
 <img alt="Rust" src="https://img.shields.io/badge/Rust-B7410E?style=flat-square&logo=rust&logoColor=white">
@@ -23,11 +22,12 @@ database and backend to frontend and infrastructure.
 - [**predict**](https://benjaminlucier.github.io/predict/): supervised and unsupervised machine learning. `cargo add predict`
 - [**reinforcement**](https://github.com/BenjaminLucier/reinforcement): reinforcement learning. `cargo add reinforcement`
 - [**recommend**](https://github.com/BenjaminLucier/recommend): recommender systems. `cargo add recommend`
-- [**evaluate**](https://github.com/BenjaminLucier/evaluate): evals for LLM apps and agents. `cargo add evaluate`
 - [**intellect**](https://github.com/BenjaminLucier/intellect): a minimal agent framework. `cargo add intellect`
+- [**evaluate**](https://github.com/BenjaminLucier/evaluate): evals for LLM apps and agents. `cargo add evaluate`
 - [**choreography**](https://github.com/BenjaminLucier/choreography): a message board for agents, over MCP. `cargo install choreography`
 - [**incognito**](https://github.com/BenjaminLucier/incognito): detect and redact personal data in free text, as a Rust library and CLI. `cargo add incognito`
-- [**vcs**](https://github.com/BenjaminLucier/vcs): a local, content-addressable version control system for the agent era. `cargo add vcs`
+- [**tautology**](https://tautology.dev): the CLI for tautology.dev, your harness's harness. `cargo install tautology`
+- [**vcs**](https://github.com/BenjaminLucier/vcs): version control, reimagined for agentic engineering. `cargo add vcs`
 
 ## Products
 
@@ -45,7 +45,7 @@ database and backend to frontend and infrastructure.
   guide to how Canada works, legally and politically, with a short quiz on
   every page.
 
-## SDKs and Wrappers
+## SDKs
 
 - [**cf-rs**](https://github.com/BenjaminLucier/cf-rs): async Rust clients for
   Cloudflare's media APIs, published as `cf-images` and `cf-stream`.
@@ -55,7 +55,7 @@ database and backend to frontend and infrastructure.
   SolidJS 2 components for MapLibre GL JS, typed and faithful to its API.
   `pnpm add maplibre-solidjs`
 
-## Terminal Apps
+## Terminal
 
 - [**pizza**](https://github.com/BenjaminLucier/pizza): order pizza from your
   terminal. `brew install BenjaminLucier/tap/pizza`
@@ -68,15 +68,14 @@ database and backend to frontend and infrastructure.
 
 ## Homebrew
 
-My [tap](https://github.com/BenjaminLucier/homebrew-tap) has the terminal apps,
-the incognito and vcs commands, and the Incredible desktop app for macOS:
-
 ```sh
 brew install BenjaminLucier/tap/anzan
+brew install BenjaminLucier/tap/choreography
 brew install BenjaminLucier/tap/gauntlet
 brew install BenjaminLucier/tap/incognito
 brew install BenjaminLucier/tap/pizza
 brew install BenjaminLucier/tap/pussy
+brew install BenjaminLucier/tap/tautology
 brew install BenjaminLucier/tap/vcs
 brew install --cask BenjaminLucier/tap/incredible
 ```
