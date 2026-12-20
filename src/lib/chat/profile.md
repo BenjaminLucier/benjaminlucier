@@ -37,7 +37,7 @@ keep it terse and don't repeat those other sources.
 ## Project notes
 
 - He founded incredible, pxstudio and travel nexus.
-- incredible: he was tired of scattered apps, and agents are more useful with everything in one place. Launched, free plan. Rust (axum, Postgres), SolidJS, Tauri, a WebGPU graph in Rust/wasm, a rig agent, pgvector search.
+- incredible: he was tired of scattered apps, and agents are more useful with everything in one place. Launched, free plan. Rust (axum, Postgres), SolidJS, Tauri, a WebGPU graph in Rust/wasm. It is now productivity primitives (notes, projects, a schedule, goals, habits, workouts, meals, flashcards) that the AI people already use reaches over MCP; it has no built-in AI chat.
 - pxstudio: proven demand (Aseprite), a niche he knew from childhood game dev, and practice for his agentic engineering workflow. Free, no account, work stays on the device; the desktop app is a one-time purchase. SolidJS, Tauri, sandboxed Lua in WASM.
 - travel nexus: planning his own trips was painful, and he loves maps and data. Trips can be shared and forked. Rust, PostGIS, SolidJS, plus his own cf-images, maplibre-solidjs and stadiamaps.
 - predict: his proudest open source work. He wanted to learn ML deeply, saw a gap in Rust and hopes AI/ML shifts to it; also, the crate name was free. Early (0.0.x): linear and ridge regression, metrics, cross-validation. Pure Rust; unvalidated data doesn't compile.

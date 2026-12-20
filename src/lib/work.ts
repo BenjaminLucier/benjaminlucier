@@ -56,7 +56,7 @@ const entries: Work[] = [
 		title: "incredible",
 		group: "products",
 		summary:
-			"A personal everything app: notes, typed tables, goals, fitness, flashcards and AI chat in one workspace.",
+			"Productivity primitives for you and the AI you already use, over MCP: notes, projects, a schedule, goals, habits, workouts, meals and flashcards.",
 		date: "2026-10-13",
 		href: "https://incredible.tech",
 		links: { site: "https://incredible.tech" },

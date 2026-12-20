@@ -203,7 +203,7 @@
     "",
     "Founder & Lead Engineer",
     "",
-    [Personal "everything app" unifying notes, goals, fitness, flashcards, habits, bases, files, canvas and AI chat.],
+    [Productivity primitives (notes, projects, schedule, goals, habits, workouts, meals, flashcards) for any AI over MCP.],
     [Rust (axum, Postgres) API, SolidJS frontend and a WebGPU graph view in Rust/wasm.],
   )
   #entry(
