@@ -13,7 +13,7 @@ Benjamin Lucier builds applications end to end, from the database and backend to
 
 ## Products
 
-- [incredible](https://incredible.tech/): Productivity primitives for you and the AI you already use, over MCP: notes, projects, a schedule, goals, habits, workouts, meals and flashcards.
+- [incredible](https://incredible.tech/): Productivity primitives for you and your AI, over MCP: notes, goals, habits, workouts, flashcards and more.
 - [pxstudio](https://pxstud.io/): A pixel art and animation editor for the browser or desktop that works offline and is scriptable in Lua.
 - [travel nexus](https://travel.nexus/): A map-first trip planner with shareable trips and places curated from the whole OpenStreetMap planet.
 

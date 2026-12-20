@@ -56,7 +56,7 @@ const entries: Work[] = [
 		title: "incredible",
 		group: "products",
 		summary:
-			"Productivity primitives for you and the AI you already use, over MCP: notes, projects, a schedule, goals, habits, workouts, meals and flashcards.",
+			"Productivity primitives for you and your AI, over MCP: notes, goals, habits, workouts, flashcards and more.",
 		date: "2026-10-13",
 		href: "https://incredible.tech",
 		links: { site: "https://incredible.tech" },
