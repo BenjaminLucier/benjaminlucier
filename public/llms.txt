@@ -1,6 +1,6 @@
 # Benjamin Lucier
 
-> Personal portfolio of Benjamin Lucier, a fullstack ML engineer. The site shares his CV, the stack he works with, and his work.
+> Personal site and README of Benjamin Lucier, a fullstack ML engineer: products, open-source projects, resume, tech stack and links.
 
 Benjamin Lucier builds applications end to end, from the database and backend to the frontend, cloud infrastructure and CI/CD, mostly in Rust, Python, TypeScript and SQL. He has put ML recommendation systems into production, owned infrastructure behind more than $10M ARR, helped scale an engineering team 5x, and loves taking products from zero to one. Outside of work: travel (~30 countries), sailing, motorcycling, splitboarding, chess and reading.
 

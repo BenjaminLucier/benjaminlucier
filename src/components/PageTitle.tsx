@@ -1,6 +1,7 @@
 import { Link, Meta, Title } from "@solidjs/meta";
 import { useLocation } from "@solidjs/router";
 import type { Person, Thing, WebSite } from "schema-dts";
+import { For } from "solid-js";
 import JsonLd from "~/components/JsonLd";
 import { site, social } from "~/lib/site";
 
@@ -18,10 +19,24 @@ const person: Person = {
 	"@id": personId,
 	name: site.name,
 	url: site.url,
-	image: `${site.url}/og.png`,
+	image: {
+		"@type": "ImageObject",
+		url: `${site.url}/apple-touch-icon.png`,
+		width: "180",
+		height: "180",
+	},
 	description:
 		"Fullstack ML engineer with 5 years across frontend, backend, machine learning, infrastructure and DevOps.",
 	jobTitle: "Fullstack ML Engineer",
+	email: `mailto:${site.email}`,
+	knowsAbout: [
+		"Machine learning",
+		"Agentic engineering",
+		"Rust",
+		"Python",
+		"TypeScript",
+		"PostgreSQL",
+	],
 	sameAs: social.map((s) => s.href),
 };
 
@@ -30,6 +45,7 @@ const website: WebSite = {
 	"@id": `${site.url}/#website`,
 	url: site.url,
 	name: site.name,
+	description: site.seoDescription,
 	publisher: { "@id": personId },
 	inLanguage: "en",
 };
@@ -61,10 +77,13 @@ export default function PageTitle(props: {
 		<>
 			<Title>{title()}</Title>
 			<Meta name="description" content={description()} />
+			<Meta name="author" content={site.name} />
 			<Link rel="canonical" href={url()} />
+			<For each={social}>{(s) => <Link rel="me" href={s.href} />}</For>
 
 			<Meta property="og:site_name" content={site.name} />
 			<Meta property="og:type" content="website" />
+			<Meta property="og:locale" content="en_US" />
 			<Meta property="og:title" content={title()} />
 			<Meta property="og:description" content={description()} />
 			<Meta property="og:url" content={url()} />

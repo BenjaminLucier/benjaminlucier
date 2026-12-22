@@ -7,26 +7,26 @@
 	"entries": [
 		{
 			"identifier": "urn:air:benjaminlucier.com:site:llms-txt",
-			"displayName": "Benjamin Lucier — LLM-readable site overview",
+			"displayName": "Benjamin Lucier \u2014 LLM-readable site overview",
 			"type": "text/markdown",
 			"url": "https://benjaminlucier.com/llms.txt",
-			"description": "Curated markdown overview of benjaminlucier.com: who Benjamin Lucier is, his CV, stack and projects, with links to every page.",
-			"tags": ["portfolio", "cv", "projects"],
-			"capabilities": ["bio", "cv", "project-showcase"],
+			"description": "Curated markdown overview of benjaminlucier.com: Benjamin Lucier's bio, products, open-source projects, resume, tech stack and links.",
+			"tags": ["bio", "resume", "projects", "open-source"],
+			"capabilities": ["bio", "resume", "project-showcase", "open-source"],
 			"representativeQueries": [
 				"Who is Benjamin Lucier and what does he work on?",
-				"Where can I read Benjamin Lucier's CV?",
+				"Where can I read Benjamin Lucier's resume?",
 				"What projects has Benjamin Lucier built?"
 			],
 			"version": "1.0.0",
-			"updatedAt": "2026-12-07T00:00:00Z"
+			"updatedAt": "2026-12-22T00:00:00Z"
 		},
 		{
 			"identifier": "urn:air:benjaminlucier.com:cv:pdf",
-			"displayName": "Benjamin Lucier — CV (PDF)",
+			"displayName": "Benjamin Lucier \u2014 CV (PDF)",
 			"type": "application/pdf",
 			"url": "https://benjaminlucier.com/cv.pdf",
-			"description": "Curriculum vitae of Benjamin Lucier, fullstack ML engineer: work experience, open source, projects, education and technical skills.",
+			"description": "Resume of Benjamin Lucier, fullstack ML engineer: work experience, open source, projects, education and technical skills.",
 			"tags": ["cv", "resume", "career"],
 			"capabilities": ["work-history", "skills", "education"],
 			"representativeQueries": [
@@ -35,22 +35,45 @@
 				"What skills does Benjamin Lucier have?"
 			],
 			"version": "1.0.0",
-			"updatedAt": "2026-12-07T00:00:00Z"
+			"updatedAt": "2026-12-22T00:00:00Z"
 		},
 		{
 			"identifier": "urn:air:benjaminlucier.com:site:home",
-			"displayName": "Benjamin Lucier — Portfolio site",
+			"displayName": "Benjamin Lucier \u2014 Home",
 			"type": "text/html",
 			"url": "https://benjaminlucier.com/",
-			"description": "Personal portfolio of Benjamin Lucier, fullstack ML engineer, with his products, open-source work and a pathfinding visualizer.",
-			"tags": ["portfolio", "fullstack", "agentic", "machine-learning"],
-			"capabilities": ["bio", "project-showcase"],
+			"description": "Personal site of Benjamin Lucier, fullstack ML engineer, presented as a README: bio, products, open-source projects, install commands and links.",
+			"tags": [
+				"personal-site",
+				"fullstack",
+				"agentic",
+				"machine-learning",
+				"open-source"
+			],
+			"capabilities": ["bio", "project-showcase", "install-commands"],
 			"representativeQueries": [
 				"What kind of engineer is Benjamin Lucier?",
-				"Where can I see Benjamin Lucier's interactive projects?"
+				"What products has Benjamin Lucier built?",
+				"What is Benjamin Lucier working on right now?"
 			],
 			"version": "1.0.0",
-			"updatedAt": "2026-11-13T00:00:00Z"
+			"updatedAt": "2026-12-22T00:00:00Z"
+		},
+		{
+			"identifier": "urn:air:benjaminlucier.com:cv:html",
+			"displayName": "Benjamin Lucier \u2014 Resume",
+			"type": "text/html",
+			"url": "https://benjaminlucier.com/cv",
+			"description": "Resume page of Benjamin Lucier, fullstack ML engineer: work experience in applied ML and core infrastructure, education and projects.",
+			"tags": ["resume", "cv", "career"],
+			"capabilities": ["work-history", "skills", "education"],
+			"representativeQueries": [
+				"What is Benjamin Lucier's work experience?",
+				"Where has Benjamin Lucier worked?",
+				"What skills does Benjamin Lucier have?"
+			],
+			"version": "1.0.0",
+			"updatedAt": "2026-12-22T00:00:00Z"
 		}
 	]
 }

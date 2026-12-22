@@ -12,8 +12,8 @@ const root = resolve(import.meta.dirname, "..");
 const url = (href: string) => new URL(href, site.url).toString();
 
 const summary =
-	`Personal portfolio of ${site.name}, a fullstack ML engineer. The site ` +
-	"shares his CV, the stack he works with, and his work.";
+	`Personal site and README of ${site.name}, a fullstack ML engineer: ` +
+	"products, open-source projects, resume, tech stack and links.";
 
 const intro =
 	`${site.name} builds applications end to end, from the database and ` +
