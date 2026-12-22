@@ -19,7 +19,8 @@ const person: Person = {
 	name: site.name,
 	url: site.url,
 	image: `${site.url}/og.png`,
-	description: "Fullstack ML engineer who builds products end to end.",
+	description:
+		"Fullstack ML engineer with 5 years across frontend, backend, machine learning, infrastructure and DevOps.",
 	jobTitle: "Fullstack ML Engineer",
 	sameAs: social.map((s) => s.href),
 };
@@ -68,14 +69,22 @@ export default function PageTitle(props: {
 			<Meta property="og:description" content={description()} />
 			<Meta property="og:url" content={url()} />
 			<Meta property="og:image" content={image} />
+			<Meta property="og:image:type" content="image/png" />
 			<Meta property="og:image:width" content={String(IMAGE_WIDTH)} />
 			<Meta property="og:image:height" content={String(IMAGE_HEIGHT)} />
-			<Meta property="og:image:alt" content={props.title ?? site.name} />
+			<Meta
+				property="og:image:alt"
+				content={props.seoTitle ?? props.title ?? site.name}
+			/>
 
 			<Meta name="twitter:card" content="summary_large_image" />
 			<Meta name="twitter:title" content={title()} />
 			<Meta name="twitter:description" content={description()} />
 			<Meta name="twitter:image" content={image} />
+			<Meta
+				name="twitter:image:alt"
+				content={props.seoTitle ?? props.title ?? site.name}
+			/>
 
 			<JsonLd data={jsonLd} />
 		</>
