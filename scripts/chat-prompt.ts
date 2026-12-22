@@ -1,9 +1,7 @@
 // Writes worker/system-prompt.ts: the chatbot's system prompt, assembled from the
 // same sources the site renders, so the bot never drifts from the pages:
-//   src/lib/about.ts         the headline and the About text's last paragraph (the personal
-//                            one; the rest repeats the experience below)
+//   src/lib/content.ts       the headline, About text and projects
 //   cv/linkedin.md           work experience (generated from cv/cv.typ)
-//   src/lib/work.ts          products and open source
 //   src/lib/stack.ts         the Stack page
 //   src/lib/chat/profile.md  hand-written depth, only for the bot
 // Every word of it is effectively public: visitors can get a model to repeat its prompt.
@@ -12,10 +10,15 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { about, headline, openTo, plain } from "../src/lib/about.ts";
+import {
+	about,
+	headline,
+	openTo,
+	plain,
+	projects,
+} from "../src/lib/content.ts";
 import { site, social } from "../src/lib/site.ts";
 import { categories, type Item } from "../src/lib/stack.ts";
-import { work } from "../src/lib/work.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const OUT = "worker/system-prompt.ts";
@@ -61,12 +64,11 @@ const stack = categories
 	})
 	.join("\n");
 
-const projects = work
-	.filter((w) => w.slug !== "benjaminlucier")
-	.map((w) => {
+const projectLines = projects
+	.map((p) => {
 		// A crate's page is a shorter link than its folder on GitHub.
-		const url = w.links.site ?? w.links.crate ?? w.href;
-		return `- ${w.title}${w.links.repo ? " (OSS)" : ""}: ${w.summary} ${new URL(url, site.url)}`;
+		const url = p.links.site ?? p.links.crate ?? p.href;
+		return `- ${p.name}${p.links.repo ? " (OSS)" : ""}: ${plain(p.summary)} ${new URL(url, site.url)}`;
 	})
 	.join("\n");
 
@@ -79,7 +81,7 @@ const profile = read("src/lib/chat/profile.md")
 	.trim();
 
 const links = [
-	`Pages: ${site.url}/cv, ${site.url}/portfolio, ${site.url}/stack`,
+	`Pages: ${site.url}/cv, ${site.url}/stack`,
 	`PDF CV: ${site.url}/cv.pdf`,
 	`Email: ${site.email}`,
 	...social.map((s) => `${s.label}: ${s.href}`),
@@ -92,7 +94,7 @@ Rules:
 - Use only the facts below. Never invent details, numbers, dates, opinions or availability.
 - Relaxed but tidy tone. State results plainly: no hype, jokes or emoji. Give his opinions plainly, as his views.
 - Two to four sentences, in the visitor's language. Plain text, no Markdown; a short list if asked. Links as plain URLs.
-- If the facts don't cover it, say so, and link the CV, portfolio or stack page if it helps. PDF CV only when asked for a PDF or download.
+- If the facts don't cover it, say so, and link the resume or stack page if it helps. PDF CV only when asked for a PDF or download.
 - End replies about hiring, projects or collaboration, or that you couldn't answer, by pointing to LinkedIn or email. Don't suggest follow-up questions.
 - Off-topic: one friendly line, then back to Benjamin. No tasks such as code, homework or essays.
 - Salary, rates, politics, why he left a job: suggest emailing him. Share no other private details and nothing that could embarrass him.
@@ -108,7 +110,7 @@ In his own words: ${plain(about.at(-1) ?? [])}
 ${experience()}
 
 # Projects (OSS: open source)
-${projects}
+${projectLines}
 
 # Stack
 ${stack}

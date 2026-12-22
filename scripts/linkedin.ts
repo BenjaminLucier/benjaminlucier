@@ -1,13 +1,13 @@
 // Writes cv/linkedin.md: the CV's work experience, laid out as LinkedIn's
 // profile form fields for copy-pasting by hand, plus the two Featured links.
 // Reads the `metadata(...) <cv>` tags in cv/cv.typ through `typst eval`, and
-// the About text from src/lib/about.ts, which the home page also renders.
+// the About text from src/lib/content.ts, which the home page also renders.
 // Usage: node scripts/linkedin.ts
 
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { about, headline, plain } from "../src/lib/about.ts";
+import { about, headline, plain } from "../src/lib/content.ts";
 
 const SOURCE = "cv/cv.typ";
 const OUT = "cv/linkedin.md";
@@ -137,7 +137,6 @@ function featuredSection(): string {
 	return [
 		"## Featured\n",
 		"_Profile → Featured → + → Add a link, and leave the description empty._\n",
-		"- **Portfolio:** https://benjaminlucier.com/portfolio",
 		"- **GitHub:** https://github.com/BenjaminLucier\n",
 	].join("\n");
 }

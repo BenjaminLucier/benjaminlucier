@@ -1,4 +1,5 @@
 import { For, Show } from "solid-js";
+import DocPage from "~/components/DocPage";
 import PageTitle from "~/components/PageTitle";
 
 interface Entry {
@@ -94,15 +95,13 @@ const experience: Entry[] = [
 // public/cv.pdf is generated from cv/cv.typ by plugins/typst-cv.ts; this page is hand-written.
 export default function CV() {
 	return (
-		<article class="mx-auto max-w-[48rem]">
+		<DocPage file="resume.md">
 			<PageTitle
 				seoTitle="Benjamin Lucier's CV — Fullstack ML Engineer"
 				description="CV of Benjamin Lucier, fullstack ML engineer: work experience in applied ML and core infrastructure, education and projects."
 			/>
-			<div class="mb-10 flex items-baseline justify-between gap-4">
-				<h1 class="font-sans text-4xl font-bold tracking-tight text-ink">
-					Curriculum Vitae
-				</h1>
+			<div class="mb-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+				<h1>Curriculum Vitae</h1>
 				<a
 					href="/cv.pdf"
 					target="_blank"
@@ -115,19 +114,14 @@ export default function CV() {
 
 			<Section title="Work Experience" entries={experience} />
 			<Section title="Education" entries={education} />
-		</article>
+		</DocPage>
 	);
 }
 
 function Section(props: { title: string; entries: Entry[] }) {
 	return (
-		<section class="mb-12" aria-labelledby={props.title}>
-			<h2
-				id={props.title}
-				class="meta mb-2 border-b border-rule-strong pb-2 font-bold uppercase tracking-widest"
-			>
-				{props.title}
-			</h2>
+		<section class="mb-10" aria-labelledby={props.title}>
+			<h2 id={props.title}>{props.title}</h2>
 			<For each={props.entries}>{(e) => <EntryRow entry={e} />}</For>
 		</section>
 	);
@@ -135,13 +129,13 @@ function Section(props: { title: string; entries: Entry[] }) {
 
 function EntryRow(props: { entry: Entry }) {
 	return (
-		<div class="grid gap-x-8 gap-y-2 border-b border-rule py-6 last:border-b-0 sm:grid-cols-[11rem_1fr]">
+		<div class="grid gap-x-8 gap-y-2 border-b border-rule py-5 last:border-b-0 sm:grid-cols-[11rem_1fr] sm:py-6">
 			<div class="meta sm:pt-1.5">
 				<p class="tabular-nums">{props.entry.dates}</p>
 				<p class="mt-0.5">{props.entry.place}</p>
 			</div>
 			<div>
-				<h3 class="text-xl font-bold leading-snug text-ink">
+				<h3 class="text-lg font-bold leading-snug text-ink sm:text-xl">
 					{props.entry.title}
 				</h3>
 				<p class="text-base">
@@ -151,7 +145,7 @@ function EntryRow(props: { entry: Entry }) {
 				</p>
 				<Show when={props.entry.bullets}>
 					{(bullets) => (
-						<ul class="mt-3 list-disc space-y-1.5 pl-5 text-base marker:text-faint">
+						<ul class="mt-3 list-disc space-y-1.5 pl-4 text-sm marker:text-faint sm:pl-5 sm:text-base">
 							<For each={bullets()}>{(b) => <li>{b}</li>}</For>
 						</ul>
 					)}

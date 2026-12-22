@@ -1,9 +1,48 @@
 import { mulberry32 } from "~/lib/rng";
-import {
-	fitGrid,
-	type GridOptions,
-	type SceneSize,
-} from "~/lib/thumbnail-scene";
+
+export type SceneSize = { width: number; height: number };
+
+export type GridOptions = {
+	cell?: number;
+	cols?: number;
+	rows?: number;
+};
+
+export type FittedGrid = {
+	cols: number;
+	rows: number;
+	cell: number;
+	x: number;
+	y: number;
+};
+
+function fitGrid(
+	size: SceneSize,
+	{ cell, cols, rows }: GridOptions,
+	fallbackCell: number,
+	{ odd = false } = {},
+): FittedGrid {
+	const round = (n: number) => Math.max(odd && n % 2 === 0 ? n - 1 : n, 1);
+	let side = cell;
+	if (side === undefined) {
+		const fits = [
+			cols === undefined ? Infinity : size.width / round(cols),
+			rows === undefined ? Infinity : size.height / round(rows),
+		];
+		side = Math.min(...fits);
+		if (!Number.isFinite(side)) side = fallbackCell;
+	}
+	const fittedCols = round(cols ?? Math.floor(size.width / side));
+	const fittedRows = round(rows ?? Math.floor(size.height / side));
+	return {
+		cols: fittedCols,
+		rows: fittedRows,
+		cell: side,
+		x: (size.width - fittedCols * side) / 2,
+		y: (size.height - fittedRows * side) / 2,
+	};
+}
+
 import { mazeAlgorithms, pathAlgorithms } from "./catalog";
 import { GraphRenderer } from "./graphView";
 import { GraphLayout } from "./layout";

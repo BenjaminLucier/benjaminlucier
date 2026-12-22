@@ -3,10 +3,11 @@ import { useLocation } from "@solidjs/router";
 import type { Person, Thing, WebSite } from "schema-dts";
 import JsonLd from "~/components/JsonLd";
 import { site, social } from "~/lib/site";
-import { IMAGE_HEIGHT, IMAGE_WIDTH, ogSrc, SITE_IMAGE } from "~/lib/thumbnails";
 
-/** Every page shares the portfolio's social preview image. */
-const IMAGE = ogSrc(SITE_IMAGE.kind, SITE_IMAGE.slug);
+/** Every page shares the site's social preview image. */
+const IMAGE = "/og.png";
+const IMAGE_WIDTH = 1200;
+const IMAGE_HEIGHT = 630;
 
 // --- schema.org structured data (JSON-LD), connected by @id across pages ---
 
@@ -17,7 +18,7 @@ const person: Person = {
 	"@id": personId,
 	name: site.name,
 	url: site.url,
-	image: `${site.url}/FeaturedImage1.webp`,
+	image: `${site.url}/og.png`,
 	description: "Fullstack ML engineer who builds products end to end.",
 	jobTitle: "Fullstack ML Engineer",
 	sameAs: social.map((s) => s.href),

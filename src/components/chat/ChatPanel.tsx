@@ -104,8 +104,8 @@ function Typing() {
 }
 
 /**
- * The chat: messages, starters, errors and the input. Loaded on first open, inside the
- * dialog `ChatButton` owns, which it names (`titleId`), describes (`descriptionId`) and closes.
+ * The chat: messages, starters, errors and the input. Rendered by `DocPage`, which
+ * names it (`titleId`), describes it (`descriptionId`) and closes it.
  */
 export default function ChatPanel(props: {
 	titleId: string;

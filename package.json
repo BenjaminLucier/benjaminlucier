@@ -35,7 +35,8 @@
 		"deploy": "wrangler deploy",
 		"dev": "vite",
 		"dev:worker": "mkdir -p dist/client && wrangler dev --port 8787",
-		"build": "node scripts/discovery.ts && node scripts/chat-prompt.ts && vite build",
+		"build": "node scripts/discovery.ts && node scripts/chat-prompt.ts && node scripts/readme.ts && vite build",
+		"readme": "node scripts/readme.ts",
 		"chat-prompt": "node scripts/chat-prompt.ts",
 		"discovery": "node scripts/discovery.ts",
 		"preview": "vite preview",
@@ -46,8 +47,6 @@
 		"typecheck": "pnpm types && tsc && tsc -p worker",
 		"types": "wrangler types worker/worker-configuration.d.ts > /dev/null",
 		"linkedin": "node scripts/linkedin.ts",
-		"thumbnails": "node scripts/thumbnails.ts",
-		"check:thumbnails": "node scripts/check-thumbnails.ts",
 		"check:meta": "node scripts/check-meta.ts"
 	},
 	"type": "module",

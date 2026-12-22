@@ -6,34 +6,48 @@ Benjamin Lucier builds applications end to end, from the database and backend to
 
 ## About
 
-- [Home](https://benjaminlucier.com/): About Benjamin and his featured work
+- [Home](https://benjaminlucier.com/): About Benjamin, his products and his open source
 - [Stack](https://benjaminlucier.com/stack): Technologies and tools he works with, grouped by area
-- [CV](https://benjaminlucier.com/cv): CV page; a PDF version is at [cv.pdf](https://benjaminlucier.com/cv.pdf)
-- [Portfolio](https://benjaminlucier.com/portfolio): Everything below, with pictures
+- [Resume](https://benjaminlucier.com/cv): Resume page; a PDF version is at [cv.pdf](https://benjaminlucier.com/cv.pdf)
 
 ## Products
 
-- [incredible](https://incredible.tech/): Productivity primitives for you and your AI, over MCP: notes, goals, habits, workouts, flashcards and more.
-- [pxstudio](https://pxstud.io/): A pixel art and animation editor for the browser or desktop that works offline and is scriptable in Lua.
-- [travel nexus](https://travel.nexus/): A map-first trip planner with shareable trips and places curated from the whole OpenStreetMap planet.
+- [sophia.university](https://sophia.university/): STEM e-learning with interactive, Manim-style animations from my library sophistry.dev.
+- [incredible.tech](https://incredible.tech/): productivity primitives for you and your AI, over MCP: notes, goals, habits, workouts and more.
+- [practicechess.io](https://practicechess.io/): practise chess openings with spaced repetition on a Stockfish-powered board.
+- [travel.nexus](https://travel.nexus/): map-first trip planner with shareable trips and places from OpenStreetMap.
+- [pxstud.io](https://pxstud.io/): pixel art and animation editor for the browser or desktop that works offline and is scriptable in Lua.
+- [truenorthexplained.ca](https://truenorthexplained.ca/): plain-language guide to how Canada works, legally and politically, with a quiz.
 
-## Open Source
+## Rust ML & Agents
 
-- [predict](https://benjaminlucier.github.io/predict/): A batteries-included machine learning framework for Rust, with a consistent, scikit-learn-style API.
-- [recommend](https://github.com/BenjaminLucier/recommend): Recommender systems for Rust, from rows of users and items to recommendations: ItemKNN, EASE, ALS and more.
-- [reinforcement](https://github.com/BenjaminLucier/reinforcement): Traditional reinforcement learning for Rust, with no neural networks: SARSA, Q-learning, Monte Carlo and more.
-- [intellect](https://github.com/BenjaminLucier/intellect): A minimal, pluggable skeleton for agentic applications in Rust: models, tools run in parallel, hooks, stores and MCP.
-- [evaluate](https://github.com/BenjaminLucier/evaluate): An evaluation harness for LLM applications and agents in Rust: your own types, any provider, and scores with confidence intervals.
-- [cf-images](https://github.com/BenjaminLucier/cloudflare-rs/tree/main/crates/cf-images): An async Rust client for Cloudflare Images, published on crates.io as part of cloudflare-rs.
-- [cf-stream](https://github.com/BenjaminLucier/cloudflare-rs/tree/main/crates/cf-stream): An async Rust client for Cloudflare Stream, published on crates.io as part of cloudflare-rs.
-- [stadiamaps](https://github.com/BenjaminLucier/stadiamaps): An async Rust client for the Stadia Maps API, published on crates.io.
-- [maplibre-solidjs](https://benjaminlucier.github.io/maplibre-solidjs/): SolidJS 2 components for MapLibre GL JS, typed and faithful to its API: every option, event, source, layer and control.
-- [anzan](https://github.com/BenjaminLucier/anzan): A terminal trainer for mental math in Rust: timed drills, a stats dashboard and modes that find your weak spots.
-- [gauntlet](https://github.com/BenjaminLucier/gauntlet): 128 Rust practice problems in a terminal trainer that tests your code on save and times you against reference solutions.
-- [pizza](https://github.com/BenjaminLucier/pizza): Order pizza from your terminal: find a store, build and price an order in an interactive cart, pay and follow it to your door.
-- [sophistry](https://sophistry.dev/): Manim-inspired, live maths animations and charts for the web, in TypeScript with SolidJS and React bindings.
-- [true north explained](https://truenorthexplained.ca/): A plain-language guide to how Canada works, legally and politically, with a short quiz at the end of every page.
-- [pathfinding](https://benjaminlucier.com/pathfinding): A visualizer that races A*, Dijkstra, BFS and DFS on the same maze, drawn both as a grid and as a graph.
+- [predict](https://benjaminlucier.github.io/predict/): supervised and unsupervised machine learning.
+- [reinforcement](https://github.com/BenjaminLucier/reinforcement): reinforcement learning.
+- [recommend](https://github.com/BenjaminLucier/recommend): recommender systems.
+- [intellect](https://github.com/BenjaminLucier/intellect): minimal agent framework.
+- [evaluate](https://github.com/BenjaminLucier/evaluate): evals for LLM apps and agents.
+- [choreography](https://github.com/BenjaminLucier/choreography): message board for agents, over MCP.
+- [incognito](https://github.com/BenjaminLucier/incognito): detect and redact personal data in free text, library and CLI.
+- [tautology](https://tautology.dev/): the CLI for tautology.dev, your harness's harness.
+- [vcs](https://github.com/BenjaminLucier/vcs): version control, reimagined for agentic engineering.
+
+## SDKs
+
+- [cloudflare-rs](https://github.com/BenjaminLucier/cloudflare-rs): async Rust clients for Cloudflare Images and Stream.
+- [stadiamaps](https://github.com/BenjaminLucier/stadiamaps): async Rust client for the Stadia Maps API.
+- [maplibre-solidjs](https://benjaminlucier.github.io/maplibre-solidjs/): SolidJS 2 components for MapLibre GL JS.
+
+## Terminal
+
+- [pizza](https://github.com/BenjaminLucier/pizza): order pizza from your terminal.
+- [pussy](https://github.com/BenjaminLucier/pussy): cautious cat: exact in pipes, safe on terminals.
+- [anzan](https://github.com/BenjaminLucier/anzan): terminal trainer for mental math.
+- [gauntlet](https://github.com/BenjaminLucier/gauntlet): terminal trainer for Rust.
+
+## Other
+
+- [sophistry](https://sophistry.dev/): Manim-inspired live maths animations and charts for the web.
+- [pathfinding](https://benjaminlucier.com/pathfinding): visualizer that races A*, Dijkstra, BFS and DFS on one maze.
 
 ## Elsewhere
 

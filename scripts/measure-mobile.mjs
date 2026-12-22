@@ -43,38 +43,10 @@ for (const width of [320, 375]) {
 			overflow.overflow <= 0,
 			`horizontal overflow ${overflow.overflow}px ${overflow.bad.join(" | ")}`,
 		);
-
-		// Theme toggle must not overlap any nav link
-		const overlap = await page.evaluate(() => {
-			// Full-screen pages (e.g. /pathfinding) have no site nav to collide with.
-			if (!document.querySelector("nav")) return null;
-			const toggle = document.querySelector(
-				'nav button[aria-label*="theme" i], nav button[title*="theme" i]',
-			);
-			if (!toggle) return "toggle not found";
-			const t = toggle.getBoundingClientRect();
-			const links = [...document.querySelectorAll("nav ul a")];
-			if (!links.length) return "no nav links";
-			for (const a of links) {
-				const r = a.getBoundingClientRect();
-				const x = Math.max(
-					0,
-					Math.min(t.right, r.right) - Math.max(t.left, r.left),
-				);
-				const y = Math.max(
-					0,
-					Math.min(t.bottom, r.bottom) - Math.max(t.top, r.top),
-				);
-				if (x > 0 && y > 0)
-					return `overlaps "${a.textContent}" by ${Math.round(x)}x${Math.round(y)}px`;
-			}
-			return null;
-		});
-		check(label, overlap === null, String(overlap));
 	}
 
 	// Tap-target audit on a few representative pages
-	for (const route of ["/", "/portfolio", "/pathfinding"]) {
+	for (const route of ["/", "/stack", "/pathfinding"]) {
 		await page.goto(`http://localhost:4199${route}`, { waitUntil: "load" });
 		const label = `${width}px ${route}`;
 		const sizes = await page.evaluate(() => {
@@ -93,11 +65,6 @@ for (const width of [320, 375]) {
 						);
 				}
 			};
-			// Nav links are height-checked only: a short label like "CV" is fine when
-			// the row is 44px tall and the links have gaps between them.
-			probe("nav ul a", "nav-link", 40);
-			probe("footer ul a", "social", 44, 44);
-			probe('nav button[title*="theme" i]', "toggle", 44);
 			probe("main button", "button", 44);
 			probe("main select", "select", 44);
 			probe("main fieldset button", "pill", 44);
@@ -139,66 +106,12 @@ for (const width of [320, 375]) {
 	await page.close();
 }
 
-// --- Tablet pass: 768 ---
-{
-	const page = await browser.newPage({
-		viewport: { width: 768, height: 1024 },
-	});
-	const colsAt = async (route, sel = "main .grid") => {
-		await page.goto(`http://localhost:4199${route}`, { waitUntil: "load" });
-		return page.evaluate((s) => {
-			const g = document.querySelector(s);
-			return g ? getComputedStyle(g).gridTemplateColumns.split(" ").length : 0;
-		}, sel);
-	};
-	check(
-		"768px /portfolio",
-		(await colsAt("/portfolio")) === 2,
-		`expected 2 columns`,
-	);
-	await page.close();
-}
-
 // --- Desktop sanity: 1280 ---
 {
 	const page = await browser.newPage({
 		viewport: { width: 1280, height: 800 },
 	});
 	await page.goto("http://localhost:4199/", { waitUntil: "load" });
-	const nav = await page.evaluate(() => {
-		// The name (with its tagline) is the bar's only home link that isn't a nav item.
-		const name = document.querySelector('nav a[href="/"]:not(.nav-link)');
-		const toggle = document.querySelector('nav button[title*="theme" i]');
-		const ul = document.querySelector("nav ul");
-		return {
-			nameVisible: name && getComputedStyle(name).display !== "none",
-			namePos: name ? getComputedStyle(name.parentElement).position : null,
-			togglePos: toggle
-				? getComputedStyle(toggle.parentElement).position
-				: "n/a",
-			ulCentered: ul ? getComputedStyle(ul).justifyContent : null,
-		};
-	});
-	check(
-		"1280px nav",
-		nav.nameVisible &&
-			nav.namePos === "absolute" &&
-			nav.togglePos === "absolute",
-		JSON.stringify(nav),
-	);
-
-	const colsAt = async (route) => {
-		await page.goto(`http://localhost:4199${route}`, { waitUntil: "load" });
-		return page.evaluate(() => {
-			const g = document.querySelector("main .grid");
-			return g ? getComputedStyle(g).gridTemplateColumns.split(" ").length : 0;
-		});
-	};
-	check(
-		"1280px /portfolio",
-		(await colsAt("/portfolio")) === 3,
-		`expected 3 columns`,
-	);
 
 	const overflow = await page.evaluate(
 		() => document.documentElement.scrollWidth - window.innerWidth,

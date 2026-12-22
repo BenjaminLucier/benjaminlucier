@@ -18,12 +18,12 @@ Fullstack ML Engineer · Rust, Python, TypeScript
 
 _Profile → About → edit (pencil)._
 
-About (806/2600):
+About (1035/2600):
 
 ```text
-Building the foundations of machine learning and agentic engineering in Rust: open-source primitives for traditional ML, agents, and more. You can see what they are at benjaminlucier.com.
+I've spent 5 years building across frontend, backend, machine learning, infrastructure and DevOps. At The Suite, I put ML recommendation systems into production with up to 36% engagement lift over baseline, owned API and billing infrastructure behind more than $10M ARR, and helped scale the engineering team 5x.
 
-I also build products end to end, from database and backend to frontend and infrastructure. At The Suite I put ML recommendation systems into production with up to 36% engagement lift over baseline, owned API and billing infrastructure behind more than $10M ARR, and helped scale the engineering team 5x.
+These days I'm working on building the foundations of machine learning and agentic engineering in Rust: open-source primitives for traditional ML, agents and evaluation, and more. Lately I've been going deep on agentic engineering, building harnesses, tooling and validation pipelines that make agentic systems reliable. Those same harnesses and pipelines power the handful of products I solo build and ship.
 
 I love an adventure: I've travelled to ~30 countries, circumnavigated Vancouver Island on a sailboat, ridden my motorcycle from coast to coast, splitboarded up and down mountains in the Rockies, Alps and BC Coastal Ranges. When I am not writing code or planning my next adventure, I like to play chess and read.
 ```
@@ -32,7 +32,6 @@ I love an adventure: I've travelled to ~30 countries, circumnavigated Vancouver 
 
 _Profile → Featured → + → Add a link, and leave the description empty._
 
-- **Portfolio:** https://benjaminlucier.com/portfolio
 - **GitHub:** https://github.com/BenjaminLucier
 
 ## Experience

@@ -1,9 +1,9 @@
 /**
  * Catppuccin, the one palette for every coloured diagram, visualization, figure and
- * thumbnail on the site: Latte in light mode, Mocha in dark. https://catppuccin.com/palette
+ * UI on the site: Latte in light mode, Mocha in dark. https://catppuccin.com/palette
  *
  * This file is the single source of truth. Canvas code, the Mermaid build plugin and the
- * thumbnail renderer import it directly; for CSS, Document.tsx injects it as `--ctp-*`
+ * renderer import it directly; for CSS, Document.tsx injects it as `--ctp-*`
  * custom properties (see `catppuccinCss`), which app.css maps to Tailwind colours, so
  * `bg-ctp-blue`, `text-ctp-subtext0` etc. follow the theme. Visualizer palettes pick
  * roles from it ("search is sapphire"); none of them repeat a hex value.

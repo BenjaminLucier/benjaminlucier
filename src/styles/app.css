@@ -146,37 +146,6 @@
 }
 
 @layer components {
-	.nav-link {
-		position: relative;
-		display: inline-flex;
-		align-items: center;
-		/* 44px tap target; the active underline is drawn near the text, not the box edge. */
-		min-height: 2.75rem;
-		font-family: var(--font-sans);
-		font-size: 0.8125rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--color-ink);
-		text-decoration: none;
-		padding: 0 0.25rem;
-	}
-	.nav-link::after {
-		content: "";
-		position: absolute;
-		right: 0.25rem;
-		bottom: 0.625rem;
-		left: 0.25rem;
-		height: 2px;
-		background: transparent;
-	}
-	.nav-link:hover {
-		color: var(--color-link);
-	}
-	.nav-link[data-active]::after {
-		background: var(--color-ink);
-	}
-
 	.meta {
 		font-family: var(--font-sans);
 		font-size: 0.875rem;
@@ -197,26 +166,6 @@
 	.meta-link:hover {
 		color: var(--color-link-hover);
 	}
-
-	/* Running text (the About section). */
-	.prose {
-		font-size: 1.1875rem;
-		line-height: 1.7;
-		color: var(--color-body);
-		overflow-wrap: break-word;
-	}
-	.prose > * + * {
-		margin-top: 1.4em;
-	}
-	.prose a {
-		text-decoration: underline;
-		text-underline-offset: 0.18em;
-		text-decoration-thickness: 1px;
-	}
-	.prose strong {
-		color: var(--color-ink);
-		font-weight: 700;
-	}
 }
 
 /*
@@ -225,8 +174,8 @@
  */
 @layer components {
 	.page-shell {
-		padding-left: max(1.25rem, env(safe-area-inset-left));
-		padding-right: max(1.25rem, env(safe-area-inset-right));
+		padding-left: max(0.5rem, env(safe-area-inset-left));
+		padding-right: max(0.5rem, env(safe-area-inset-right));
 	}
 	@media (min-width: 40rem) {
 		.page-shell {
@@ -237,64 +186,167 @@
 }
 
 /*
- * The chat dialog: a native modal <dialog> (ui/Dialog) taking the whole screen,
- * so the UA's centred box with its border, padding and backdrop goes. It fades and
- * rises in, and back out: the kit's presence holds it in the DOM until the exit
- * animation ends (data-closing), so both directions play. With reduced motion it
- * only fades.
+ * The home page as a README: plain sans-serif document, section rules, bold
+ * links and inline code chips, in place of the portfolio's editorial prose.
  */
 @layer components {
-	.chat-dialog {
-		width: 100%;
-		max-width: none;
-		max-height: none;
+	.readme {
+		font-family: var(--font-sans);
+		font-size: 1rem;
+		line-height: 1.55;
+		color: var(--color-body);
+		overflow-wrap: break-word;
+	}
+	.readme h1 {
+		margin: 0 0 0.85rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid var(--color-rule);
+		font-size: clamp(1.75rem, 5vw, 2rem);
+		font-weight: 600;
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+		color: var(--color-ink);
+	}
+	.readme h2 {
+		margin: 1.75rem 0 0.85rem;
+		padding-bottom: 0.35rem;
+		border-bottom: 1px solid var(--color-rule);
+		font-size: 1.35rem;
+		font-weight: 600;
+		line-height: 1.25;
+		letter-spacing: -0.01em;
+		color: var(--color-ink);
+	}
+	.readme p {
+		margin-bottom: 0.95rem;
+		line-height: 1.6;
+	}
+	@media (min-width: 40rem) {
+		.readme h2 {
+			margin: 2rem 0 1rem;
+			font-size: 1.5rem;
+		}
+	}
+	.readme a {
+		color: var(--color-link);
+		text-decoration: none;
+	}
+	.readme a:hover {
+		color: var(--color-link-hover);
+	}
+	.readme code {
+		padding: 0.15em 0.4em;
+		border: 1px solid var(--color-rule);
+		border-radius: 0.375rem;
+		background: var(--color-wash);
+		font-family: var(--font-mono);
+		font-size: 0.85em;
+		white-space: nowrap;
+	}
+	.readme pre {
+		overflow-x: auto;
+		padding: 1rem;
+		border: 1px solid var(--color-rule);
+		border-radius: 0.375rem;
+		background: var(--color-wash);
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
+		line-height: 1.6;
+	}
+	.readme pre code {
+		padding: 0;
+		border: 0;
+		background: none;
+		font-size: inherit;
+		white-space: pre;
+	}
+	.readme-title-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		margin-bottom: 1rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid var(--color-rule);
+	}
+	.readme-title-row h1 {
 		margin: 0;
 		padding: 0;
 		border: 0;
-		color: inherit;
-		overflow: visible;
+		font-size: clamp(1.5rem, 4vw, 2rem);
 	}
-	.chat-dialog::backdrop {
-		background: transparent;
+	.readme-brand {
+		font-family: var(--font-sans);
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--color-ink);
+		text-decoration: none;
 	}
-	.chat-dialog[data-open] {
-		animation: chat-in 180ms ease-out;
+	.readme-brand:hover {
+		color: var(--color-link);
 	}
-	.chat-dialog[data-closing] {
-		animation: chat-out 140ms ease-in forwards;
+	.readme-list {
+		list-style: none;
 	}
-	@media (prefers-reduced-motion: no-preference) {
-		.chat-dialog[data-open] {
-			animation-name: chat-rise-in;
+	.readme-list > li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.15rem 1rem;
+		margin-bottom: 0.25rem;
+	}
+	.readme-item-text {
+		display: flex;
+		flex: 1 1 22rem;
+		gap: 0.6rem;
+		min-width: 0;
+	}
+	.readme-list .bullet {
+		flex: none;
+		color: var(--color-muted);
+	}
+	.copy-command {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		width: calc(var(--chip-chars, 0) * 1ch + 2.6rem);
+		min-width: 0;
+		max-width: 100%;
+		margin-left: auto;
+		padding: 0.08em 0.5em;
+		line-height: 1.45;
+		border: 1px solid var(--color-rule);
+		border-radius: 0.375rem;
+		background: var(--color-wash);
+		color: var(--color-body);
+		font-family: var(--font-mono);
+		font-size: 0.85em;
+		text-align: left;
+		cursor: pointer;
+	}
+	.copy-command:hover {
+		border-color: var(--color-rule-strong);
+	}
+	.readme .copy-command code {
+		padding: 0;
+		border: 0;
+		background: none;
+		font-size: inherit;
+		min-width: 0;
+	}
+	@media (max-width: 39.999rem) {
+		.copy-command {
+			display: none;
 		}
-		.chat-dialog[data-closing] {
-			animation-name: chat-sink-out;
-		}
 	}
-}
-
-@keyframes chat-in {
-	from {
-		opacity: 0;
+	.copy-command svg {
+		flex: none;
+		color: var(--color-muted);
 	}
-}
-
-@keyframes chat-out {
-	to {
-		opacity: 0;
-	}
-}
-
-@keyframes chat-rise-in {
-	from {
-		opacity: 0;
-		transform: translateY(0.75rem);
-	}
-}
-
-@keyframes chat-sink-out {
-	to {
-		opacity: 0;
-		transform: translateY(0.75rem);
+	.copy-command:hover svg {
+		color: var(--color-ink);
 	}
 }

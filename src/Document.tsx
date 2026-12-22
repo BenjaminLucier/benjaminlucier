@@ -17,17 +17,13 @@ export default function Document(props: { children?: JSX.Element }) {
 				<meta name="color-scheme" content="light dark" />
 				{/* Before the theme script, which keeps it in sync with the mode. */}
 				<meta name="theme-color" content={THEME_COLORS.dark} />
-				{/* Rendered from the portfolio's circumpunct scene by `pnpm thumbnails`. */}
+				<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 				<link rel="icon" href="/favicon.ico" sizes="32x32" />
 				<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 				{/* The Catppuccin palette as --ctp-* variables; values live in lib/catppuccin.ts. */}
 				<style innerHTML={catppuccinCss()} />
 				{/* Must stay first and synchronous: sets data-mode before first paint. */}
 				<script innerHTML={themeScript} />
-				{/* Without JS the menu toggle can't open the nav; show it as a wrapping row. */}
-				<noscript>
-					<style innerHTML="#primary-nav{display:flex!important;flex-wrap:wrap}" />
-				</noscript>
 				<HydrationScript />
 			</head>
 			<body>{props.children}</body>

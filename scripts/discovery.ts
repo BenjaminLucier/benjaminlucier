@@ -5,8 +5,8 @@
 // Runs automatically before `pnpm build`.
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { plain, projects, sections } from "../src/lib/content.ts";
 import { site, social } from "../src/lib/site.ts";
-import { work, workSections } from "../src/lib/work.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const url = (href: string) => new URL(href, site.url).toString();
@@ -40,24 +40,18 @@ const lines = [
 	"",
 	"## About",
 	"",
-	`- [Home](${url("/")}): About Benjamin and his featured work`,
+	`- [Home](${url("/")}): About Benjamin, his products and his open source`,
 	`- [Stack](${url("/stack")}): Technologies and tools he works with, grouped by area`,
-	`- [CV](${url("/cv")}): CV page; a PDF version is at [cv.pdf](${url("/cv.pdf")})`,
-	`- [Portfolio](${url("/portfolio")}): Everything below, with pictures`,
+	`- [Resume](${url("/cv")}): Resume page; a PDF version is at [cv.pdf](${url("/cv.pdf")})`,
 	"",
-	// One section per portfolio section. This site is already the subject of the file, so
-	// it isn't listed.
-	...workSections.flatMap((section) => {
-		const ids = new Set(section.groups.map((g) => g.id));
-		return [
-			`## ${section.title}`,
-			"",
-			...work
-				.filter((w) => ids.has(w.group) && url(w.href) !== url("/"))
-				.map((w) => `- [${w.title}](${url(w.href)}): ${w.summary}`),
-			"",
-		];
-	}),
+	...sections.flatMap((section) => [
+		`## ${section.title}`,
+		"",
+		...section.items.map(
+			(item) => `- [${item.name}](${url(item.href)}): ${plain(item.summary)}`,
+		),
+		"",
+	]),
 	"## Elsewhere",
 	"",
 	...social.map(
@@ -72,21 +66,20 @@ const lines = [
 ];
 
 writeFileSync(resolve(root, "public/llms.txt"), lines.join("\n"));
-console.log(`Generated public/llms.txt (${work.length} portfolio entries)`);
+console.log(`Generated public/llms.txt (${projects.length} entries)`);
 
 // --- sitemap.xml -----------------------------------------------------------
 
 // Deterministic (newest content date) so regenerating never dirties the tree
-const today = work
-	.map((e) => e.date)
+const today = projects
+	.map((p) => p.date)
 	.sort()
 	.at(-1);
 const sitemapEntries = [
 	{ path: "/", lastmod: today },
-	{ path: "/portfolio", lastmod: today },
-	...work
-		.filter((w) => w.href.startsWith("/"))
-		.map((w) => ({ path: w.href, lastmod: w.date })),
+	...projects
+		.filter((p) => p.href.startsWith("/"))
+		.map((p) => ({ path: p.href, lastmod: p.date })),
 	{ path: "/cv", lastmod: today },
 	{ path: "/stack", lastmod: today },
 ];

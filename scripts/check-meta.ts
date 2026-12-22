@@ -5,7 +5,9 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { site } from "../src/lib/site.ts";
-import { IMAGE_HEIGHT, IMAGE_WIDTH } from "../src/lib/thumbnails.ts";
+
+const IMAGE_WIDTH = 1200;
+const IMAGE_HEIGHT = 630;
 
 const root = resolve(import.meta.dirname, "..");
 const dist = resolve(root, "dist/client");

@@ -22,7 +22,7 @@ update:
     pnpm update
 
 # Do everything, then deploy to Cloudflare Workers (Cloudflare credentials through `logos ctx`, see ctx.toml):
-# clear caches, fix + lint + format, typecheck, unit + browser tests, CV (+ LinkedIn copy), thumbnails,
+# clear caches, fix + lint + format, typecheck, unit + browser tests, CV (+ LinkedIn copy),
 # build (with discovery), audit meta tags
 deploy:
     rm -rf dist .wrangler node_modules/.vite
@@ -32,7 +32,6 @@ deploy:
     pnpm test:browser
     typst compile cv/cv.typ public/cv.pdf
     pnpm linkedin
-    pnpm thumbnails
     pnpm build
     pnpm check:meta
     logos ctx ops pnpm deploy

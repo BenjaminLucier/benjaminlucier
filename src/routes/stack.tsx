@@ -1,24 +1,21 @@
 import { For, Show } from "solid-js";
+import DocPage from "~/components/DocPage";
 import PageTitle from "~/components/PageTitle";
 import { categories } from "~/lib/stack";
 
 export default function Stack() {
 	return (
-		<article class="mx-auto max-w-[48rem]">
+		<DocPage file="stack.md">
 			<PageTitle
 				seoTitle="Tech Stack: Languages, Frameworks & Tools — Benjamin Lucier"
 				description="The technologies Benjamin Lucier reaches for: TypeScript, SolidJS, Rust, Python, Cloudflare Workers, Postgres, annotated."
 			/>
-			<h1 class="mb-6 font-sans text-4xl font-bold tracking-tight text-ink">
-				Stack
-			</h1>
-			<div class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+			<h1>Tech Stack</h1>
+			<div class="grid gap-x-10 gap-y-8 sm:grid-cols-2 sm:gap-y-10">
 				<For each={categories}>
 					{(category) => (
 						<section>
-							<h2 class="mb-2 border-b border-rule-strong pb-2 font-sans text-xl font-bold tracking-tight text-ink">
-								{category.title}
-							</h2>
+							<h2 class="mt-0! text-lg! sm:text-xl!">{category.title}</h2>
 							<For each={category.groups}>
 								{(group) => (
 									<div class="mt-4">
@@ -52,6 +49,6 @@ export default function Stack() {
 					)}
 				</For>
 			</div>
-		</article>
+		</DocPage>
 	);
 }
