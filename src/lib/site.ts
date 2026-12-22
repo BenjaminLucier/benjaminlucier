@@ -5,7 +5,7 @@ export const site = {
 	seoDescription:
 		"Benjamin Lucier, fullstack ML engineer: products, open source, resume and stack, in Rust, Python, TypeScript and Postgres.",
 	url: "https://benjaminlucier.com",
-	/** Substack publication; the signup card links to its subscribe page.
+	/** Substack publication; linked from the README and discovery files.
 	 * Swap for a custom domain (e.g. a benjaminlucier.com subdomain) once it's set up. */
 	newsletter: "https://benjaminlucier.substack.com",
 	/** This site's source, linked from the footer. */

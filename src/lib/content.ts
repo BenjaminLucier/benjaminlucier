@@ -398,7 +398,10 @@ export const sections: Section[] = [
 				),
 				command: "cargo install pussy",
 				date: "2026-12-10",
-				links: { repo: "https://github.com/BenjaminLucier/pussy" },
+				links: {
+					repo: "https://github.com/BenjaminLucier/pussy",
+					crate: "https://crates.io/crates/pussy",
+				},
 			},
 			{
 				slug: "anzan",
